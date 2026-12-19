@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""removal.png: take away what the thought uses to find the answer's edge; most answers stay.
+
+Four seeds, test graphs 0-99 each (results/seed<s>/winner_margin_n100.json,
+which reruns the every-step all-heads removal of counterfactuals_n100.json:
+identical per graph on seeds 0 and 1, and adds seeds 2 and 3 and the
+attention under the random control). Left: mean layer-2 attention from the
+last search step onto the answer-path edge, summed over the eight heads,
+unedited, after removing random directions of the same size, and after the
+removal. Right: the share of the 100 graphs whose answer switched (change in
+T at or below the file's cutoff of -50, which protects "the answer switched
+to the other candidate on this graph"), removal next to the random control.
+Bars are 95 percent bootstrap intervals over graphs.
+
+    .venv/bin/python post/figs/removal.py
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import style as S  # noqa: E402
+
+CONDS = (("none", "unedited\nmodel", S.INK_2), ("random", "random\ndirections\nremoved (control)", S.GREY),
+         ("removal", "edge-matching\ndirections\nremoved", S.BLUE))
+
+
+def main():
+    S.setup()
+    sums = [S.load(f"results/{run}/winner_margin_n100.json")["summary"] for run in S.SEEDS]
+    fig, (a, b) = S.plt.subplots(1, 2, figsize=(S.WIDTH, 4.3), layout="constrained", gridspec_kw={"width_ratios": [1, 1.15]})
+
+    for j, sm in enumerate(sums):
+        at = sm["attention_last_step"]
+        xs = [i - 0.12 + 0.08 * j for i in range(len(CONDS))]
+        a.plot(xs, [at[k]["point"] for k, _, _ in CONDS], color=S.GREY_LIGHT, lw=1.0, zorder=1)
+        for x, (k, _, c) in zip(xs, CONDS):
+            a.errorbar(x, at[k]["point"], yerr=S.err(at[k]), fmt="o", ms=6, color=c, ecolor=c, elinewidth=1.4, zorder=3)
+    a.set_xticks(range(len(CONDS)), [lab for _, lab, _ in CONDS])
+    a.set_xlim(-0.5, len(CONDS) - 0.5)
+    a.set_ylim(0, 3.0)
+    a.set_ylabel("attention onto the edge that\nleads to the answer (sum over 8 heads)")
+    a.text(0.03, 0.04, "each line is one seed", transform=a.transAxes, fontsize=10, color=S.INK_2)
+    S.panel_label(a, "The attention empties")
+
+    for j, sm in enumerate(sums):
+        for dx, key, c in ((-0.14, "random", S.GREY), (0.14, "removal", S.BLUE)):
+            p = sm["flips"][key]["frac_flipped"]
+            b.errorbar(j + dx, 100 * p["point"], yerr=[[100 * (p["point"] - p["lo"])], [100 * (p["hi"] - p["point"])]],
+                       fmt="o", ms=7, color=c, ecolor=c, elinewidth=1.6, zorder=3)
+            b.text(j + dx + 0.09, 100 * p["point"] + 1.5, f"{100 * p['point']:.0f}%", fontsize=10, color=S.INK_2, ha="left", va="bottom")
+    b.scatter([], [], s=45, color=S.BLUE, label="edge-matching directions removed")
+    b.scatter([], [], s=45, color=S.GREY, label="random directions removed (control)")
+    b.legend(loc="upper left", handletextpad=0.3, borderaxespad=0.2)
+    b.set_xticks(range(4), [f"seed {r[-1]}" for r in S.SEEDS])
+    b.set_xlim(-0.5, 3.6)
+    b.set_ylim(-3, 100)
+    b.set_yticks(range(0, 101, 20), [f"{v}%" for v in range(0, 101, 20)])
+    b.set_ylabel("share of answers that switched")
+    S.panel_label(b, "Most answers stay")
+    S.save(fig, "removal.png")
+
+
+if __name__ == "__main__":
+    main()
