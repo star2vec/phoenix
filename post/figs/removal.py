@@ -7,12 +7,13 @@ identical per graph on seeds 0 and 1, and adds seeds 2 and 3 and the
 attention under the random control). Left: mean layer-2 attention from the
 last search step onto the answer-path edge, summed over the eight heads,
 unedited, after removing random directions of the same size, and after the
-removal. Right: the share of the 100 graphs whose answer switched (change in
-T at or below the file's cutoff of -50, which protects "the answer switched
-to the other candidate on this graph"), removal next to the random control.
-Bars are 95 percent bootstrap intervals over graphs.
+removal. Right: the share of the 100 graphs whose answer switched (the
+unedited model's top answer is the right candidate and the edited model's top
+answer is the other candidate; src/phoenix/switched.py, the same count as
+adding.png), removal next to the random control, from the file's per-graph
+rows. Bars are 95 percent bootstrap intervals over graphs.
 
-    .venv/bin/python post/figs/removal.py
+    .venv/bin/python post/figs/removal.py [output name, default removal.png]
 """
 
 import sys
@@ -21,13 +22,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import style as S  # noqa: E402
 
+sys.path.insert(0, str(S.REPO / "src" / "phoenix"))
+import numpy as np  # noqa: E402
+from stats import bootstrap  # noqa: E402
+from switched import switched  # noqa: E402
+
 CONDS = (("none", "unedited\nmodel", S.INK_2), ("random", "random\ndirections\nremoved (control)", S.GREY),
          ("removal", "edge-matching\ndirections\nremoved", S.BLUE))
 
 
 def main():
     S.setup()
-    sums = [S.load(f"results/{run}/winner_margin_n100.json")["summary"] for run in S.SEEDS]
+    files = [S.load(f"results/{run}/winner_margin_n100.json") for run in S.SEEDS]
+    sums = [f["summary"] for f in files]
     fig, (a, b) = S.plt.subplots(1, 2, figsize=(S.WIDTH, 4.3), layout="constrained", gridspec_kw={"width_ratios": [1, 1.15]})
 
     for j, sm in enumerate(sums):
@@ -43,9 +50,11 @@ def main():
     a.text(0.03, 0.04, "each line is one seed", transform=a.transAxes, fontsize=10, color=S.INK_2)
     S.panel_label(a, "The attention empties")
 
-    for j, sm in enumerate(sums):
+    for j, f in enumerate(files):
         for dx, key, c in ((-0.14, "random", S.GREY), (0.14, "removal", S.BLUE)):
-            p = sm["flips"][key]["frac_flipped"]
+            p = bootstrap([switched(r, r["cells"][key]) for r in f["rows"]], stat=np.mean)
+            print(f"{S.SEEDS[j]} {key}: switched {p['point']:.2f} [{p['lo']:.2f}, {p['hi']:.2f}]  "
+                  f"(a fall in T of 50 or more: {f['summary']['flips'][key]['frac_flipped']['point']:.2f})")
             b.errorbar(j + dx, 100 * p["point"], yerr=[[100 * (p["point"] - p["lo"])], [100 * (p["hi"] - p["point"])]],
                        fmt="o", ms=7, color=c, ecolor=c, elinewidth=1.6, zorder=3)
             b.text(j + dx + 0.09, 100 * p["point"] + 1.5, f"{100 * p['point']:.0f}%", fontsize=10, color=S.INK_2, ha="left", va="bottom")
@@ -58,7 +67,7 @@ def main():
     b.set_yticks(range(0, 101, 20), [f"{v}%" for v in range(0, 101, 20)])
     b.set_ylabel("share of answers that switched")
     S.panel_label(b, "Most answers stay")
-    S.save(fig, "removal.png")
+    S.save(fig, sys.argv[1] if len(sys.argv) > 1 else "removal.png")
 
 
 if __name__ == "__main__":
