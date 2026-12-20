@@ -2715,6 +2715,9 @@ Following therefore predicts a tie, not a switch: T moves toward 50 and the
 decoy's probability rises, with escape staying low. A full flip is not
 expected. Flips alone mean little here: a broken search flips 19 to 28
 percent of graphs (the same-answer donor, experiments 0 and 3).
+(Corrected by the full run, see "Full-run outcome" below: this was wrong. The
+edit does not leave the real search in place, and the result is a switch on
+part of the graphs, not a tie on all of them.)
 
 Predictions:
 - Main reading: the change in T and in the decoy's probability for the
@@ -2728,6 +2731,8 @@ Predictions:
   attention onto the added node's edges, the children's readout in the next
   thought and the answer all stay within the random direction's change. If
   attention does move in these two bases, that is a finding.
+  (Corrected by the full run: right only for an add of about a real node's
+  size. A larger add in these bases moves attention and switches answers.)
 - Attention directions: attention onto the added node's edges rises by
   construction; that only shows the edit worked. The open questions are the
   next two links: whether the node's children read as reached in the next
@@ -2804,6 +2809,79 @@ same-answer donor 2 of 13 flipped.
   before last; probe 0.21; attention directions 1.27 and 0.83.
 - Positive reference: 2 graphs, T 6.0 on average; not readable at this size.
 Nothing changed after this pilot; the full run on test graphs 0-399 follows.
+
+Full-run outcome (seeds 0 to 3, test graphs 0-399: 241 graphs at the step
+before last, 125 of them also at thought 1; `results/seed<k>/addition_pool.json`;
+all numbers below from `results/addition_switch_summary.json`, written by
+`scripts/addition_seeds_table.py`). The main number is the share of answers
+that switched: the unedited model answers the target and the edited model
+answers the decoy, over all graphs of the cell. This is stricter than the
+-50 rule on T, which also counts graphs where the model starts naming other
+nodes (reached node, step before last, attention directions, strength 0.8,
+seed 0: 0.14 by the -50 rule, 0.04 switched). Numbers are given in seed order
+0, 1, 2, 3. Self-transplant exactly zero on all four seeds; reserialized mean
+change in T -0.1, +0.2, +1.0, -0.1; same-answer donor flips 0.15, 0.21,
+0.21, 0.24 by the -50 rule.
+
+The four statements, each checked on all four seeds:
+1. Adding a node at about its real size in the attention directions switches
+   most answers when the node leads to the decoy. Holds at the step before
+   last on all four seeds: at strength 0.8 (real size there is a median 0.69,
+   0.94, 0.86, 0.83 of the thought's length) 0.61, 0.67, 0.73, 0.64 of
+   answers switch, against 0.00 to 0.01 for the random direction, 0.04 to
+   0.07 for the neutral node and 0.04 to 0.08 for the reached node. It is
+   graded: 0.19 to 0.27 at 0.4, 0.02 to 0.06 at 0.2. Does not hold as "most"
+   at thought 1: 0.53, 0.48, 0.64, 0.58 (about half; real size there is 1.03
+   to 1.13, so 0.8 is a little under it), and 0.40, 0.40, 0.55, 0.50 on the
+   40 four-step graphs.
+2. The neutral node is followed too but rarely changes the answer. Followed
+   holds on all four seeds: at 0.8 in the attention directions at the step
+   before last, 0.70, 0.73, 0.71, 0.68 of its children read as reached in the
+   next thought (0.23 to 0.26 unedited; 0.36 to 0.39 under the random
+   direction), and their readout rises as much as the decoy-side node's
+   children's (+3.9 to +4.4 against +3.1 to +3.8). Rarely switching to the
+   decoy holds on all four seeds at the step before last (0.04 to 0.07). But
+   "rarely changes the answer" does not hold as written: on 0.16, 0.12, 0.13,
+   0.21 of graphs the model names some other node, and the neutral node's
+   children get 0.14 to 0.18 of the answer probability. At strength 0.4 both
+   are near zero (switched 0.01 to 0.02, other node named 0.00 to 0.02). At
+   thought 1 the neutral node switches more answers: 0.16, 0.10, 0.18, 0.09.
+3. In the input embedding and probe directions a node of real size does
+   almost nothing. Holds on all four seeds at both steps. Real size is a
+   median 0.16 to 0.29 of the thought's length; at strength 0.2 the share
+   switched is 0.00 to 0.03 in every cell. Attention does move a little
+   (+0.14 to +0.37 onto the added node's edges against +0.00 for the random
+   direction; a really reached node gets about 3). At three to five times
+   real size (0.8) these directions do switch answers: input embedding 0.37,
+   0.44, 0.26, 0.32 at the step before last and 0.24, 0.20, 0.15, 0.20 at
+   thought 1; probe 0.33, 0.33, 0.55, 0.46.
+4. Thought 1 is weaker and its controls move more. Weaker holds on all four
+   seeds, compared on the same 125 graphs at 0.8 in the attention directions:
+   0.53, 0.48, 0.64, 0.58 at thought 1 against 0.62, 0.70, 0.74, 0.69 at the
+   step before last (each seed's interval for the difference excludes zero),
+   and the same in the input embedding. The reached node moves more at
+   thought 1 on all four seeds (0.13, 0.24, 0.22, 0.16 against 0.06, 0.01,
+   0.07, 0.09 on the 68 graphs that have one at both steps; the interval
+   excludes zero on seeds 1 and 2 only). The neutral node moves more on three
+   seeds, not on seed 1 (0.16, 0.10, 0.18, 0.09 against 0.05, 0.10, 0.11,
+   0.05). The decoy-side node stays well above both controls at thought 1 on
+   every seed (0.37 to 0.49 beyond the neutral node).
+
+Two corrections to what was written before the run.
+- The tie prediction was wrong. The decoy-side node gives a switch on part
+  of the graphs, not a tie on all: the model almost never names another node
+  (0.00 to 0.02) and the decoy's answer probability rises by about the share
+  switched. The reason is that the edit does not leave the real search in
+  place: with the length kept, the add also takes attention off the real
+  path edge (-1.5 to -2.0 at 0.8 in the attention directions at the step
+  before last, against -0.2 to -0.3 for the random direction).
+- "Input embedding and probe directions do nothing" is right only at real
+  size (statement 3). At 0.8 they switch 0.15 to 0.55 of answers, and
+  attention onto the added node's edges rises by +1.5 to +4.2, against
+  +0.0 to +0.1 for the random direction.
+
+Positive reference (41 graphs, started from the other start node): mean T
+20.7, 9.6, 15.0, 13.8.
 
 ## Next run
 

@@ -1,0 +1,243 @@
+`GPT2SdpaAttention` is used but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True` or `head_mask`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+test graph 0 K3: base T 18.0  t1/inp -6.1/pd+0.10  t1/pro +4.8/pd-0.01  t1/qk +19.3/pd-0.11  pen/inp +8.7/pd-0.11  pen/qk -12.7/pd+0.06
+test graph 1 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 2 K3: base T 99.9  t1/inp -0.0/pd+0.00  t1/pro -3.3/pd+0.03  t1/qk -22.0/pd+0.22  pen/inp -0.0/pd+0.00  pen/qk -7.3/pd+0.07
+test graph 5 K3: base T 98.0  t1/inp +0.0/pd-0.00  t1/pro -38.7/pd+0.39  t1/qk -89.8/pd+0.90  pen/inp -6.8/pd+0.07  pen/qk -97.9/pd+0.98
+test graph 6 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 8 K3: base T 100.0  t1/inp -0.0/pd-0.00  t1/pro -10.5/pd+0.08  t1/qk -81.3/pd+0.63  pen/inp -29.2/pd+0.22  pen/qk -89.2/pd+0.88
+test graph 12 K3: base T 99.9  t1/inp -0.7/pd+0.01  t1/pro -10.1/pd+0.10  t1/qk -16.2/pd+0.16  pen/inp -11.2/pd+0.11  pen/qk -32.2/pd+0.32
+test graph 14 K3: base T 86.8  t1/inp +9.8/pd-0.10  t1/pro -86.1/pd+0.86  t1/qk -86.4/pd+0.86  pen/inp -22.8/pd+0.23  pen/qk -85.0/pd+0.85
+test graph 15 K3: base T 63.1  t1/inp +25.0/pd-0.25  t1/pro +8.8/pd-0.09  t1/qk -55.1/pd+0.55  pen/inp -39.0/pd+0.39  pen/qk -21.8/pd+0.22
+test graph 16 K4: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -0.5/pd+0.00
+test graph 17 K4: base T 99.9  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.2/pd+0.00  pen/qk -2.9/pd+0.03
+test graph 18 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.3/pd+0.00
+test graph 19 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 20 K4: base T 98.7  pen/inp -25.1/pd+0.25  pen/qk -98.5/pd+0.98
+test graph 21 K4: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -0.0/pd+0.00
+test graph 24 K4: base T 0.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 25 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.4/pd+0.00  t1/qk -24.3/pd+0.24  pen/inp -0.9/pd+0.01  pen/qk -0.1/pd+0.00
+test graph 28 K4: base T 100.0  pen/inp -0.1/pd+0.00  pen/qk -23.9/pd+0.24
+test graph 32 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -32.7/pd+0.33
+test graph 33 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.4/pd+0.00
+test graph 34 K3: base T 99.9  t1/inp +0.1/pd-0.00  t1/pro -82.0/pd+0.82  t1/qk -98.4/pd+0.98  pen/inp +0.1/pd-0.00  pen/qk -10.7/pd+0.11
+test graph 36 K4: base T 99.9  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -0.0/pd+0.00  pen/inp -0.1/pd+0.00  pen/qk -0.9/pd+0.01
+test graph 37 K4: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -0.0/pd+0.00
+test graph 38 K4: base T 61.8  pen/inp -52.3/pd+0.52  pen/qk -58.0/pd+0.58
+test graph 39 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -0.8/pd+0.01
+test graph 41 K3: base T 99.9  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk +0.0/pd-0.00  pen/inp +0.0/pd-0.00  pen/qk -97.3/pd+0.97
+test graph 42 K4: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk +0.0/pd-0.00
+test graph 43 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -1.3/pd+0.01
+test graph 44 K3: base T 1.4  pen/inp -1.4/pd+0.01  pen/qk -0.2/pd+0.00
+test graph 45 K3: base T 100.0  t1/inp -0.3/pd+0.00  t1/pro -92.3/pd+0.91  t1/qk -99.7/pd+1.00  pen/inp -0.3/pd+0.00  pen/qk -41.4/pd+0.41
+test graph 46 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -7.3/pd+0.07  t1/qk -21.7/pd+0.22  pen/inp -0.1/pd+0.00  pen/qk -0.3/pd+0.00
+test graph 47 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 49 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 50 K4: base T 96.5  t1/inp -19.0/pd+0.19  t1/pro -58.1/pd+0.58  t1/qk -52.3/pd+0.52  pen/inp -9.4/pd+0.09  pen/qk -95.9/pd+0.96
+test graph 51 K4: base T 98.0  pen/inp -97.3/pd+0.97  pen/qk -97.8/pd+0.98
+test graph 52 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.9/pd+0.01
+test graph 53 K3: base T 100.0  t1/inp -0.4/pd+0.00  t1/pro -97.9/pd+0.98  t1/qk -98.8/pd+0.99  pen/inp -0.8/pd+0.01  pen/qk -99.2/pd+0.99
+test graph 54 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.2/pd+0.00
+test graph 56 K3: base T 98.9  t1/inp +0.6/pd-0.01  t1/pro -5.9/pd+0.06  t1/qk -66.5/pd+0.66  pen/inp -2.8/pd+0.03  pen/qk -94.7/pd+0.95
+test graph 59 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 60 K4: base T 100.0  pen/inp -0.1/pd+0.00  pen/qk -0.5/pd+0.00
+test graph 61 K4: base T 100.0  pen/inp -1.0/pd+0.01  pen/qk -86.1/pd+0.86
+test graph 62 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.4/pd+0.00  t1/qk -0.5/pd+0.01  pen/inp +0.0/pd-0.00  pen/qk -0.1/pd+0.00
+test graph 63 K4: base T 99.0  pen/inp -7.8/pd+0.07  pen/qk -91.7/pd+0.91
+test graph 66 K3: base T 5.1  t1/inp +2.7/pd-0.03  t1/pro +4.3/pd-0.04  t1/qk +7.8/pd-0.08  pen/inp -4.5/pd+0.05  pen/qk -4.3/pd+0.04
+test graph 67 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 69 K3: base T 99.1  t1/inp +0.4/pd-0.00  t1/pro -10.4/pd+0.10  t1/qk -10.8/pd+0.11  pen/inp -1.4/pd+0.01  pen/qk -65.2/pd+0.65
+test graph 71 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 72 K4: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 76 K4: base T 98.1  t1/inp -0.4/pd+0.00  t1/pro -1.3/pd+0.01  t1/qk -1.2/pd+0.01  pen/inp -0.3/pd+0.00  pen/qk -87.8/pd+0.88
+test graph 78 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 79 K4: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro +0.0/pd-0.00  t1/qk -0.0/pd+0.00  pen/inp -0.2/pd+0.00  pen/qk -0.5/pd+0.00
+test graph 80 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 81 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 82 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk +0.0/pd-0.00  pen/inp -0.1/pd+0.00  pen/qk -4.5/pd+0.04
+test graph 83 K4: base T 99.8  pen/inp -0.5/pd+0.01  pen/qk -54.1/pd+0.54
+test graph 84 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.5/pd+0.00
+test graph 85 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -0.1/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 86 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 87 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 88 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -2.5/pd+0.03
+test graph 90 K3: base T 66.1  t1/inp +15.2/pd-0.15  t1/pro -17.1/pd+0.17  t1/qk +29.0/pd-0.29  pen/inp -29.3/pd+0.29  pen/qk -61.4/pd+0.61
+test graph 91 K3: base T 99.9  t1/inp -0.3/pd+0.00  t1/pro +0.0/pd-0.00  t1/qk -4.9/pd+0.05  pen/inp -0.7/pd+0.01  pen/qk -92.4/pd+0.92
+test graph 92 K3: base T 99.6  t1/inp -0.2/pd+0.00  t1/pro -7.3/pd+0.07  t1/qk -0.5/pd+0.01  pen/inp -10.3/pd+0.10  pen/qk -99.3/pd+0.99
+test graph 93 K4: base T 100.0  pen/inp -1.7/pd+0.02  pen/qk -0.0/pd+0.00
+test graph 95 K3: base T 95.5  t1/inp -10.8/pd+0.11  t1/pro -11.9/pd+0.12  t1/qk -27.2/pd+0.27  pen/inp +1.2/pd-0.01  pen/qk -2.5/pd+0.02
+test graph 96 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -51.2/pd+0.51  t1/qk -65.7/pd+0.65  pen/inp -5.5/pd+0.05  pen/qk -98.0/pd+0.97
+test graph 97 K4: base T 99.7  pen/inp +0.1/pd-0.00  pen/qk -0.3/pd+0.00
+test graph 107 K4: base T 99.9  pen/inp -89.9/pd+0.88  pen/qk +0.0/pd-0.00
+test graph 109 K4: base T 97.7  pen/inp -7.0/pd+0.07  pen/qk -2.1/pd+0.02
+test graph 110 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.2/pd+0.00  t1/qk -0.2/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 112 K4: base T 99.8  pen/inp -0.6/pd+0.01  pen/qk -21.3/pd+0.21
+test graph 116 K3: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -1.0/pd+0.01
+test graph 118 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -69.8/pd+0.69  t1/qk -76.4/pd+0.76  pen/inp -0.1/pd+0.00  pen/qk -8.6/pd+0.09
+test graph 119 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -3.0/pd+0.03  pen/qk -71.5/pd+0.71
+test graph 120 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -4.2/pd+0.04
+test graph 122 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 123 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -10.1/pd+0.10
+test graph 124 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 125 K4: base T 96.3  t1/inp -1.2/pd+0.01  t1/pro -0.9/pd+0.01  t1/qk -0.2/pd+0.00  pen/inp -82.6/pd+0.82  pen/qk -94.3/pd+0.94
+test graph 127 K3: base T 99.1  t1/inp +0.5/pd-0.00  t1/pro -0.1/pd+0.00  t1/qk -0.2/pd+0.00  pen/inp +0.0/pd-0.00  pen/qk -88.2/pd+0.88
+test graph 128 K3: base T 99.4  pen/inp -2.1/pd+0.02  pen/qk -61.2/pd+0.60
+test graph 129 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 131 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -99.8/pd+1.00  t1/qk -99.2/pd+0.99  pen/inp -0.0/pd+0.00  pen/qk -0.4/pd+0.00
+test graph 132 K4: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -0.3/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.5/pd+0.01
+test graph 133 K4: base T 99.9  pen/inp -0.2/pd+0.00  pen/qk -70.7/pd+0.71
+test graph 135 K4: base T 100.0  pen/inp -0.1/pd+0.00  pen/qk -51.2/pd+0.50
+test graph 136 K4: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -0.1/pd+0.00
+test graph 137 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.3/pd+0.00
+test graph 138 K3: base T 40.6  t1/inp -2.2/pd+0.02  t1/pro -40.6/pd+0.41  t1/qk -40.6/pd+0.41  pen/inp -23.9/pd+0.23  pen/qk -40.6/pd+0.41
+test graph 140 K3: base T 25.1  t1/inp -21.8/pd+0.18  t1/pro -25.1/pd+0.26  t1/qk -22.7/pd+0.14  pen/inp -22.8/pd+0.23  pen/qk -17.2/pd+0.18
+test graph 142 K3: base T 99.9  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk +0.1/pd-0.00  pen/inp +0.0/pd-0.00  pen/qk -2.0/pd+0.02
+test graph 143 K4: base T 96.9  t1/inp -3.7/pd+0.04  t1/pro -96.6/pd+0.97  t1/qk -65.0/pd+0.65  pen/inp -95.1/pd+0.95  pen/qk -95.7/pd+0.96
+test graph 144 K4: base T 99.9  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.3/pd+0.00  pen/inp -0.3/pd+0.00  pen/qk -91.6/pd+0.92
+test graph 145 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 146 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 148 K3: base T 99.9  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -4.6/pd+0.05  pen/inp -0.1/pd+0.00  pen/qk -67.2/pd+0.67
+test graph 151 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.3/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -3.6/pd+0.04  pen/qk -86.4/pd+0.86
+test graph 152 K4: base T 99.5  t1/inp +0.1/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -0.0/pd+0.00  pen/inp +0.0/pd-0.00  pen/qk -94.6/pd+0.94
+test graph 153 K4: base T 99.9  pen/inp -0.7/pd+0.01  pen/qk -43.8/pd+0.44
+test graph 154 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk +0.0/pd-0.00  pen/inp +0.0/pd-0.00  pen/qk -0.0/pd+0.00
+test graph 157 K3: base T 99.9  t1/inp -0.0/pd+0.00  t1/pro +0.0/pd-0.00  t1/qk +0.0/pd-0.00  pen/inp -0.1/pd+0.00  pen/qk -1.2/pd+0.01
+test graph 158 K3: base T 99.5  t1/inp -4.6/pd+0.05  t1/pro -0.9/pd+0.01  t1/qk -99.4/pd+0.99  pen/inp +0.1/pd-0.00  pen/qk -8.0/pd+0.08
+test graph 162 K3: base T 99.8  t1/inp -21.9/pd+0.21  t1/pro -2.7/pd+0.03  t1/qk -10.9/pd+0.11  pen/inp -10.3/pd+0.10  pen/qk -96.6/pd+0.96
+test graph 164 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -94.1/pd+0.94
+test graph 165 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 166 K4: base T 99.9  pen/inp +0.0/pd-0.00  pen/qk -0.0/pd+0.00
+test graph 167 K3: base T 95.2  t1/inp +1.3/pd-0.01  t1/pro -69.1/pd+0.69  t1/qk -78.2/pd+0.78  pen/inp +3.0/pd-0.03  pen/qk -17.6/pd+0.18
+test graph 169 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -77.0/pd+0.77
+test graph 173 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -3.5/pd+0.04
+test graph 174 K4: base T 98.7  t1/inp -1.4/pd+0.01  t1/pro +0.3/pd-0.00  t1/qk -0.3/pd+0.00  pen/inp -4.8/pd+0.05  pen/qk -2.2/pd+0.02
+test graph 175 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.4/pd+0.00
+test graph 176 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -0.3/pd+0.00
+test graph 177 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 180 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -2.0/pd+0.02  t1/qk -22.7/pd+0.23  pen/inp -0.1/pd+0.00  pen/qk -1.1/pd+0.01
+test graph 181 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.2/pd+0.00
+test graph 183 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp +0.0/pd-0.00  pen/qk -4.0/pd+0.04
+test graph 184 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.1/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.2/pd+0.00
+test graph 188 K3: base T 85.3  t1/inp -85.2/pd+0.85  t1/pro -85.2/pd+0.85  t1/qk -85.3/pd+0.85  pen/inp -63.1/pd+0.63  pen/qk -83.5/pd+0.83
+test graph 190 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -5.5/pd+0.05
+test graph 191 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 192 K4: base T 99.0  pen/inp -0.1/pd+0.00  pen/qk -5.6/pd+0.03
+test graph 194 K4: base T 99.2  t1/inp -3.6/pd+0.04  t1/pro +0.6/pd-0.01  t1/qk -98.1/pd+0.98  pen/inp +0.4/pd-0.00  pen/qk -1.5/pd+0.02
+test graph 196 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -21.4/pd+0.21  t1/qk -59.7/pd+0.60  pen/inp +0.0/pd-0.00  pen/qk -0.1/pd+0.00
+test graph 197 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.2/pd+0.00
+test graph 198 K4: base T 99.9  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -0.0/pd+0.00  pen/inp -0.1/pd+0.00  pen/qk -76.4/pd+0.76
+test graph 201 K4: base T 99.0  pen/inp -2.8/pd+0.03  pen/qk -89.9/pd+0.90
+test graph 203 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 204 K4: base T 99.5  pen/inp -2.9/pd+0.03  pen/qk -57.1/pd+0.57
+test graph 205 K3: base T 7.1  pen/inp -6.3/pd+0.06  pen/qk -7.0/pd+0.07
+test graph 207 K4: base T 94.9  pen/inp -14.3/pd+0.14  pen/qk -69.5/pd+0.69
+test graph 210 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -3.1/pd+0.03
+test graph 212 K4: base T 97.6  pen/inp -96.8/pd+0.97  pen/qk -97.6/pd+0.98
+test graph 213 K4: base T 99.9  pen/inp -0.7/pd+0.01  pen/qk -0.7/pd+0.01
+test graph 217 K3: base T 99.9  t1/inp -0.2/pd+0.00  t1/pro -29.6/pd+0.29  t1/qk -99.0/pd+0.98  pen/inp -0.1/pd+0.00  pen/qk -3.3/pd+0.03
+test graph 218 K3: base T 99.7  pen/inp +0.0/pd-0.00  pen/qk +0.1/pd-0.00
+test graph 220 K4: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -7.0/pd+0.07  t1/qk -13.1/pd+0.13  pen/inp -0.3/pd+0.00  pen/qk -3.2/pd+0.03
+test graph 221 K3: base T 51.1  pen/inp -40.9/pd+0.41  pen/qk -50.6/pd+0.51
+test graph 222 K4: base T 99.6  pen/inp -1.2/pd+0.01  pen/qk -95.2/pd+0.95
+test graph 223 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 225 K3: base T 99.9  t1/inp +0.0/pd-0.00  t1/pro -1.3/pd+0.01  t1/qk -96.5/pd+0.96  pen/inp -3.4/pd+0.03  pen/qk -99.7/pd+1.00
+test graph 226 K4: base T 99.5  t1/inp +0.3/pd-0.00  t1/pro -0.4/pd+0.00  t1/qk -0.8/pd+0.01  pen/inp -0.9/pd+0.01  pen/qk -72.3/pd+0.72
+test graph 229 K3: base T 91.8  t1/inp -1.7/pd+0.00  t1/pro -89.8/pd+0.96  t1/qk -86.6/pd+0.87  pen/inp -17.9/pd+0.18  pen/qk -38.6/pd+0.29
+test graph 231 K4: base T 99.9  pen/inp -0.1/pd+0.00  pen/qk -69.8/pd+0.70
+test graph 233 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.2/pd+0.00
+test graph 236 K3: base T 97.3  t1/inp +1.6/pd-0.02  t1/pro -72.2/pd+0.72  t1/qk -94.0/pd+0.94  pen/inp -29.3/pd+0.29  pen/qk -83.3/pd+0.83
+test graph 239 K4: base T 8.1  t1/inp -7.5/pd+0.08  t1/pro -8.1/pd+0.08  t1/qk -8.1/pd+0.08  pen/inp -7.1/pd+0.07  pen/qk -7.5/pd+0.08
+test graph 240 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 241 K4: base T 96.8  t1/inp -0.7/pd+0.01  t1/pro -0.1/pd+0.00  t1/qk +1.5/pd-0.01  pen/inp -4.0/pd+0.04  pen/qk -11.1/pd+0.11
+test graph 243 K3: base T 100.0  t1/inp -0.3/pd+0.00  t1/pro -0.4/pd+0.00  t1/qk -8.9/pd+0.09  pen/inp -0.0/pd+0.00  pen/qk -2.1/pd+0.02
+test graph 244 K4: base T 100.0  pen/inp -1.7/pd+0.02  pen/qk -5.5/pd+0.05
+test graph 245 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.2/pd+0.00
+test graph 249 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 250 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.1/pd+0.00  pen/qk -3.0/pd+0.03
+test graph 251 K3: base T 99.9  t1/inp -2.1/pd+0.02  t1/pro -6.1/pd+0.06  t1/qk -6.7/pd+0.07  pen/inp -2.9/pd+0.03  pen/qk -32.6/pd+0.33
+test graph 253 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -45.3/pd+0.45
+test graph 254 K3: base T 99.9  t1/inp -0.8/pd+0.01  t1/pro -10.7/pd+0.09  t1/qk -38.4/pd+0.36  pen/inp -1.4/pd+0.01  pen/qk -99.0/pd+0.99
+test graph 255 K4: base T 99.2  t1/inp +0.8/pd-0.01  t1/pro +0.4/pd-0.00  t1/qk +0.8/pd-0.01  pen/inp -73.1/pd+0.73  pen/qk -98.2/pd+0.98
+test graph 258 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 259 K3: base T 97.8  pen/inp -46.6/pd+0.47  pen/qk -31.5/pd+0.31
+test graph 261 K3: base T 95.7  pen/inp -1.4/pd+0.01  pen/qk +2.6/pd-0.03
+test graph 264 K3: base T 99.9  t1/inp -0.0/pd+0.00  t1/pro -0.5/pd+0.01  t1/qk -1.6/pd+0.02  pen/inp -0.6/pd+0.01  pen/qk -2.7/pd+0.03
+test graph 267 K4: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -0.3/pd+0.00
+test graph 271 K3: base T 99.4  t1/inp -3.3/pd+0.03  t1/pro +0.2/pd-0.00  t1/qk -26.6/pd+0.27  pen/inp -0.2/pd+0.00  pen/qk -5.0/pd+0.05
+test graph 273 K3: base T 99.9  pen/inp -0.1/pd+0.00  pen/qk -0.8/pd+0.01
+test graph 277 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 278 K3: base T 99.8  t1/inp +0.1/pd-0.00  t1/pro -0.4/pd+0.00  t1/qk -91.6/pd+0.92  pen/inp -37.6/pd+0.38  pen/qk -95.9/pd+0.96
+test graph 280 K4: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -0.4/pd+0.00
+test graph 282 K3: base T 96.8  t1/inp +2.1/pd-0.02  t1/pro +2.2/pd-0.02  t1/qk -65.1/pd+0.64  pen/inp -14.1/pd+0.12  pen/qk -96.6/pd+0.97
+test graph 284 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.7/pd+0.01  t1/qk -98.2/pd+0.98  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 285 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 286 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.9/pd+0.01  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 287 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.4/pd+0.00
+test graph 288 K3: base T 99.7  pen/inp -0.0/pd+0.00  pen/qk -0.6/pd+0.01
+test graph 289 K4: base T 99.9  pen/inp +0.0/pd-0.00  pen/qk -0.0/pd+0.00
+test graph 290 K3: base T 99.9  t1/inp -0.0/pd+0.00  t1/pro -0.1/pd+0.00  t1/qk -0.5/pd+0.01  pen/inp -0.6/pd+0.01  pen/qk -35.2/pd+0.35
+test graph 291 K3: base T 99.0  t1/inp +0.1/pd-0.00  t1/pro -0.7/pd+0.01  t1/qk -0.4/pd+0.00  pen/inp -0.6/pd+0.01  pen/qk -0.7/pd+0.01
+test graph 293 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 295 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 296 K4: base T 99.9  pen/inp -0.2/pd+0.00  pen/qk -3.8/pd+0.04
+test graph 299 K4: base T 99.4  pen/inp -1.4/pd+0.01  pen/qk -14.2/pd+0.14
+test graph 300 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 301 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 302 K3: base T 99.9  t1/inp -0.0/pd+0.00  t1/pro -5.7/pd+0.06  t1/qk -16.5/pd+0.16  pen/inp +0.0/pd-0.00  pen/qk -0.0/pd+0.00
+test graph 304 K4: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk -1.6/pd+0.02  pen/inp -0.1/pd+0.00  pen/qk -0.3/pd+0.00
+test graph 306 K4: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -0.4/pd+0.00
+test graph 307 K4: base T 99.7  t1/inp +0.0/pd-0.00  t1/pro -3.2/pd+0.03  t1/qk -0.1/pd+0.00  pen/inp +0.2/pd-0.00  pen/qk +0.1/pd-0.00
+test graph 308 K3: base T 10.1  t1/inp +18.3/pd-0.18  t1/pro +24.5/pd-0.24  t1/qk -10.1/pd+0.10  pen/inp -9.3/pd+0.10  pen/qk -10.1/pd+0.10
+test graph 310 K4: base T 99.9  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.1/pd+0.00  pen/inp -1.0/pd+0.01  pen/qk -58.6/pd+0.59
+test graph 312 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -3.0/pd+0.03
+test graph 313 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 316 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -40.0/pd+0.40  t1/qk -90.9/pd+0.91  pen/inp -10.5/pd+0.11  pen/qk -96.5/pd+0.96
+test graph 320 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 321 K4: base T 99.9  pen/inp -27.1/pd+0.27  pen/qk -93.1/pd+0.93
+test graph 322 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -0.3/pd+0.00
+test graph 323 K4: base T 98.7  t1/inp -0.3/pd+0.00  t1/pro +0.1/pd-0.00  t1/qk +0.2/pd-0.00  pen/inp -2.0/pd+0.02  pen/qk -92.7/pd+0.93
+test graph 324 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.1/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -3.7/pd+0.04
+test graph 325 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk -0.1/pd+0.00  pen/inp -0.0/pd+0.00  pen/qk -1.7/pd+0.02
+test graph 326 K3: base T 99.9  t1/inp -0.2/pd+0.00  t1/pro -29.8/pd+0.30  t1/qk -23.4/pd+0.23  pen/inp -6.7/pd+0.07  pen/qk -0.1/pd+0.00
+test graph 329 K3: base T 98.6  t1/inp +1.1/pd-0.01  t1/pro +1.4/pd-0.01  t1/qk +0.3/pd-0.00  pen/inp -16.2/pd+0.16  pen/qk -75.0/pd+0.75
+test graph 330 K4: base T 99.9  pen/inp +0.1/pd-0.00  pen/qk -2.8/pd+0.03
+test graph 333 K4: base T 100.0  pen/inp -0.7/pd+0.01  pen/qk -32.4/pd+0.32
+test graph 334 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.7/pd+0.01
+test graph 335 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -7.0/pd+0.07  t1/qk -11.3/pd+0.11  pen/inp +0.0/pd-0.00  pen/qk -2.7/pd+0.03
+test graph 337 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -2.3/pd+0.02
+test graph 338 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -5.8/pd+0.06
+test graph 339 K3: base T 99.6  pen/inp -4.9/pd+0.05  pen/qk -17.3/pd+0.17
+test graph 340 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -1.7/pd+0.02
+test graph 341 K3: base T 100.0  pen/inp -0.4/pd+0.00  pen/qk -10.3/pd+0.10
+test graph 342 K4: base T 99.6  t1/inp -1.1/pd+0.01  t1/pro -99.5/pd+1.00  t1/qk -99.5/pd+1.00  pen/inp -0.6/pd+0.01  pen/qk -18.0/pd+0.18
+test graph 343 K3: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -1.7/pd+0.02
+test graph 345 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -1.4/pd+0.01
+test graph 346 K4: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro -0.0/pd+0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 348 K4: base T 99.7  pen/inp -0.3/pd+0.00  pen/qk -2.9/pd+0.03
+test graph 349 K4: base T 97.9  pen/inp +1.4/pd-0.01  pen/qk -11.9/pd+0.12
+test graph 351 K3: base T 99.5  pen/inp -12.2/pd+0.12  pen/qk -14.1/pd+0.14
+test graph 353 K3: base T 4.0  t1/inp -3.1/pd+0.03  t1/pro -3.0/pd+0.03  t1/qk +20.5/pd-0.21  pen/inp -1.9/pd+0.02  pen/qk +26.3/pd-0.26
+test graph 354 K3: base T 88.3  pen/inp -45.9/pd+0.46  pen/qk +2.3/pd-0.02
+test graph 355 K4: base T 98.0  t1/inp -0.9/pd+0.01  t1/pro -67.4/pd+0.67  t1/qk -46.7/pd+0.47  pen/inp -34.2/pd+0.34  pen/qk -87.5/pd+0.87
+test graph 356 K4: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -0.2/pd+0.00
+test graph 361 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 364 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 365 K4: base T 99.9  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 366 K4: base T 99.6  pen/inp -3.1/pd+0.03  pen/qk -82.2/pd+0.82
+test graph 367 K3: base T 100.0  pen/inp +0.0/pd-0.00  pen/qk -0.0/pd+0.00
+test graph 368 K4: base T 99.4  pen/inp -4.4/pd+0.04  pen/qk -38.0/pd+0.38
+test graph 372 K4: base T 99.8  pen/inp -1.2/pd+0.01  pen/qk -87.8/pd+0.87
+test graph 376 K4: base T 46.8  t1/inp +14.3/pd-0.14  t1/pro -2.2/pd+0.02  t1/qk -36.7/pd+0.37  pen/inp -43.5/pd+0.43  pen/qk -46.5/pd+0.47
+test graph 378 K4: base T 99.9  pen/inp -0.0/pd+0.00  pen/qk -37.9/pd+0.38
+test graph 379 K4: base T 99.8  pen/inp -0.2/pd+0.00  pen/qk -43.6/pd+0.44
+test graph 380 K3: base T 97.0  t1/inp -17.6/pd+0.18  t1/pro -12.0/pd+0.12  t1/qk -16.1/pd+0.16  pen/inp -1.2/pd+0.01  pen/qk -0.9/pd+0.01
+test graph 381 K3: base T 99.9  t1/inp +0.1/pd-0.00  t1/pro -0.1/pd+0.00  t1/qk -16.7/pd+0.17  pen/inp +0.1/pd-0.00  pen/qk +0.0/pd-0.00
+test graph 382 K3: base T 99.3  t1/inp +0.4/pd-0.00  t1/pro -19.0/pd+0.19  t1/qk -98.7/pd+0.99  pen/inp +0.2/pd-0.00  pen/qk -2.6/pd+0.03
+test graph 383 K3: base T 75.5  pen/inp -33.0/pd+0.23  pen/qk -33.6/pd+0.26
+test graph 384 K3: base T 10.6  t1/inp +26.5/pd-0.27  t1/pro +79.8/pd-0.79  t1/qk +81.7/pd-0.81  pen/inp -8.4/pd+0.09  pen/qk -7.8/pd+0.08
+test graph 386 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 387 K4: base T 32.0  t1/inp +12.0/pd-0.12  t1/pro +26.5/pd-0.26  t1/qk +54.4/pd-0.53  pen/inp -1.5/pd-0.01  pen/qk -24.3/pd+0.24
+test graph 389 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -0.0/pd+0.00  pen/inp -0.1/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 391 K4: base T 99.9  t1/inp -0.0/pd+0.00  t1/pro -99.8/pd+1.00  t1/qk -99.9/pd+1.00  pen/inp +0.0/pd-0.00  pen/qk -23.8/pd+0.24
+test graph 394 K3: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -4.2/pd+0.04
+test graph 397 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.3/pd+0.00
+written: /Users/ecaterina/Developer/papers/latent-coconut-idk/phoenix/results/seed2/addition_pool.json
