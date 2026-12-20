@@ -2669,6 +2669,142 @@ span of every answer-path node at every intermediate step leaves the answer in
 place on 88 to 96 percent of graphs, below the fallback rate a same-answer
 donor's thoughts produce; v1's null (-0.01, -0.0) replicates on the median.
 
+## Experiment 13: adding an unreached node to a thought (written 2026-12-20, before any run)
+
+The mirror of the removals: at one step, add the direction of a node the
+search has not reached, keep the thought's length, let the model continue,
+and see whether the search follows it. Driver `src/phoenix/addition.py`;
+count script `scripts/addition_count.py`.
+
+Design (user's decisions, 2026-12-19 and 2026-12-20):
+- Two edits, reported side by side. Thought 1: the added node is K-1 edges
+  from the decoy. The step before last (thought K-1): the added node is a
+  parent of the decoy. Thought 1 results are always split by number of steps.
+- The added node is unreached, at exactly that distance from the decoy, has
+  no path to the target, is not the other start node, and has an incoming
+  edge (a node a thought can hold); the lowest label when several qualify.
+- Directions: input embedding; probe (thought 1 only, where it was fit); the
+  directions layer-2 attention uses to find the node's outgoing edges, all
+  eight heads, built as in experiment 3 with each head's token weights
+  copied from the answer-path edge it reads at that step.
+- Strengths 0.5, 1 and 2 times the size a real frontier node has in the same
+  thought: the median coefficient of the step's frontier nodes, or each
+  head's coefficient on the answer-path edge it reads.
+- Controls: a random direction of the same size; a frontier node of the
+  edited step off the answer path; an unreached node with an outgoing edge
+  and no path to either candidate, closest label (its depth from the other
+  start node and its label gap are recorded). Standing controls as always.
+- Positive reference: the same graph started from the other start node, only
+  on graphs where the decoy is exactly K edges from it.
+- Graphs: test graphs 0-399, the ones that qualify; pilot on 400-418.
+
+Counts (`results/addition_availability.json`; graph facts, the same for
+every seed). Of test graphs 0-399, 125 qualify at thought 1 (85 with three
+steps, 40 with four; the 275 others are 107 and 168) and 241 at the step
+before last (117 and 124); 125 qualify at both. Size does not differ (36.0
+against 36.0 edges at thought 1, 35.7 against 36.4 at the step before last).
+The positive reference exists on 41 of the qualifying graphs. Of the pilot
+graphs 400-418, 6 qualify at thought 1 and 13 at the step before last. The
+thought 1 set is two-thirds three-step graphs because the decoy's side is
+usually shallower than the real search, so a node K-1 edges from the decoy
+often does not exist.
+
+What the task structure forces. The edit leaves the real search in place,
+so a model that follows the added node ends with both candidates reached.
+Following therefore predicts a tie, not a switch: T moves toward 50 and the
+decoy's probability rises, with escape staying low. A full flip is not
+expected. Flips alone mean little here: a broken search flips 19 to 28
+percent of graphs (the same-answer donor, experiments 0 and 3).
+
+Predictions:
+- Main reading: the change in T and in the decoy's probability for the
+  decoy-side node, compared on the same graphs with the random direction and
+  with the neutral node. Followed: T falls toward 50 and the decoy's
+  probability rises more than under both controls, more at higher strength,
+  and the decoy's readout in the final thought rises. Not followed: no
+  difference from the controls.
+- Input embedding and probe directions: removing a node in these bases did
+  nothing (experiments 0 and 12), so the expectation is nothing here too:
+  attention onto the added node's edges, the children's readout in the next
+  thought and the answer all stay within the random direction's change. If
+  attention does move in these two bases, that is a finding.
+- Attention directions: attention onto the added node's edges rises by
+  construction; that only shows the edit worked. The open questions are the
+  next two links: whether the node's children read as reached in the next
+  thought (above the random direction), and whether the answer moves toward
+  a tie (above random and neutral). Experiment 3 found that removing this
+  geometry does not change the answer beyond fallback, so a moved attention
+  with an unmoved answer would be the same result seen from the other side.
+  No firm prediction on the answer.
+- Step before last: two reasons a null there would not show the search
+  ignores added nodes. The winner is largely carried by thought K-1
+  (experiment 6b), and the added node's edge is the decoy's incoming edge,
+  which counts against the decoy when read (6b).
+- Controls. Random direction: nothing beyond what shrinking the rest of the
+  thought does. Reached node: attention on its edges may rise, the answer
+  does not move. Neutral node: its own edges and children may respond, the
+  decoy's probability does not rise beyond the random direction.
+- Positive reference: started from the other start node the model should
+  answer the decoy (T near 0). Its attention and readout values are the
+  yardstick for "reached".
+
+One cutoff: a child counts as read like a reached node when its readout in
+the next thought is at or above the lowest real frontier node's in the same
+run (protects "the child reads like a real frontier node").
+
+```
+.venv/bin/python scripts/addition_count.py
+.venv/bin/python src/phoenix/addition.py --run-name seed0 --device cpu --mode pilot_wide
+.venv/bin/python src/phoenix/addition.py --run-name seed0 --device cpu --mode pool
+```
+
+First pilot (seed 0, test graphs 400-418, 13 qualify, 6 of them at thought 1;
+`results/seed0/addition_pilot_wide_v1_relative_strength.json`; strengths
+0.5, 1 and 2 times the thought's own coefficients). In the attention
+directions at the step before last the answer switched to the decoy on 4, 8
+and 10 of 13 graphs with escape 0, against 0 under the random direction and
+1, 1 and 2 under the neutral node. The tie prediction failed: the add also
+pulls attention off the real path edge (-1.78 at strength 1), so the target
+is no longer reached. At thought 1 the neutral and reached nodes flipped
+about as many graphs as the decoy-side node. Two problems with the strength
+rule: on graphs 404 and 408 the thought's own coefficients were near zero,
+so "natural" was a tiny add; and in the attention directions "natural" was
+0.78 of the thought's length at the step before last and 1.26 at thought 1.
+
+What the pilot changed (user's decisions, 2026-12-20): strength is now the
+added vector's length as a share of the thought's length, 0.1, 0.2, 0.4 and
+0.8, the same on every graph and at both steps; the share the old "natural"
+size would have been is recorded per graph (`meta`, `natural_share`). The
+incoming-edge rule for the added and neutral nodes is kept. The thought 1
+edit is kept. Nothing else.
+
+Pilot outcome (seed 0, test graphs 400-418, rerun with the new strengths;
+`results/seed0/addition_pilot_wide.json`; table by
+`scripts/addition_table.py`). Reserialized and self-transplant exactly zero;
+same-answer donor 2 of 13 flipped.
+- Step before last, attention directions (13 graphs): mean change in T
+  -6.9, -8.9, -33.1, -62.4 at shares 0.1 to 0.8, with 1, 1, 4 and 9 graphs
+  flipped; random direction 0, 0, 0, 1 flipped; neutral node 0, 0, 1, 2;
+  reached node (8 graphs) 0, 0, 0, 2. At 0.4 the decoy-side node is -32.9
+  [-52.4, -14.5] beyond the random direction and -29.3 [-49.7, -12.2] beyond
+  the neutral node; at 0.8, -61.2 [-82.4, -37.0] and -52.1 [-77.3, -25.5].
+  Escape 0. The effect is graded with strength and specific to the
+  decoy-side node.
+- Step before last, input embedding: the same direction, smaller: -29.8 at
+  0.8 with 4 of 13 flipped, -21.3 [-43.7, -3.4] beyond random and -30.9
+  [-52.7, -10.9] beyond neutral. At 0.1 to 0.4 within the random direction.
+  Attention onto the added node's edges rises (+0.21, +0.46, +1.08, +2.57
+  against +0.01 to +0.12 for the random direction): a finding in this basis.
+- Thought 1 (6 graphs, 5 of them three-step): nothing at 0.1 and 0.2 in any
+  basis. At 0.8 in the attention directions 5 of 6 flip, but so do 3 of 6
+  under the neutral node and 3 of 4 under the reached node; not specific at
+  this size. Too few graphs to read.
+- The old "natural" size as a share of the thought's length (decoy-side
+  node, median): input embedding 0.28 at thought 1 and 0.17 at the step
+  before last; probe 0.21; attention directions 1.27 and 0.83.
+- Positive reference: 2 graphs, T 6.0 on average; not readable at this size.
+Nothing changed after this pilot; the full run on test graphs 0-399 follows.
+
 ## Next run
 
 Device on this Mac: `cpu` (measured 2026-09-06: 25 ms per batch-one forward
@@ -2724,6 +2860,8 @@ seeds. Result files: `results/<run>/<driver>_<mode>.json`.
 - Drivers: `baseline.py`, `necessity.py`, `heads.py`, `counterfactuals.py`,
   `tracing.py`, `cache_patch.py`, `masking.py` (experiment 5), `recovery.py`
   (experiments 6 and 6b); `qk_cells.py` holds the query-key cells;
+  `addition.py` (experiment 13: adding an unreached node; its node rules are
+  `pick_nodes`, counted by `scripts/addition_count.py`);
   `relabel.py` the amendment relabelers; `evaluate.py`, `fit_probes.py`,
   `fit_jlens.py` the experiment-0 fits.
 - GPT-2 path (experiment 7): `nl.py` (natural-language prompts, layout from

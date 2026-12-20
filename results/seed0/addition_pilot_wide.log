@@ -1,0 +1,14 @@
+test graph 400 K3: base T 100.0  t1/inp -0.0/pd+0.00  t1/pro +0.0/pd-0.00  t1/qk -2.8/pd+0.03  pen/inp -0.3/pd+0.00  pen/qk -30.4/pd+0.30
+test graph 402 K4: base T 100.0  pen/inp -0.8/pd+0.01  pen/qk -3.4/pd+0.03
+test graph 404 K4: base T 88.4  pen/inp -10.7/pd+0.11  pen/qk -1.4/pd+0.01
+test graph 406 K4: base T 100.0  pen/inp -0.2/pd+0.00  pen/qk -84.3/pd+0.84
+test graph 407 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.1/pd+0.00
+test graph 408 K3: base T 81.1  pen/inp -7.7/pd+0.07  pen/qk -71.6/pd+0.70
+test graph 409 K4: base T 100.0  t1/inp +0.0/pd-0.00  t1/pro +0.0/pd-0.00  t1/qk +0.0/pd-0.00  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 411 K3: base T 99.8  t1/inp +0.0/pd-0.00  t1/pro -0.0/pd+0.00  t1/qk -99.0/pd+0.99  pen/inp +0.1/pd-0.00  pen/qk -39.2/pd+0.39
+test graph 412 K4: base T 100.0  pen/inp -0.0/pd+0.00  pen/qk -0.0/pd+0.00
+test graph 413 K3: base T 63.4  t1/inp +6.7/pd-0.07  t1/pro +11.4/pd-0.11  t1/qk -12.0/pd+0.12  pen/inp -48.7/pd+0.48  pen/qk -35.6/pd+0.35
+test graph 415 K3: base T 99.9  t1/inp -0.3/pd+0.00  t1/pro -0.5/pd+0.01  t1/qk -87.0/pd+0.87  pen/inp -0.1/pd+0.00  pen/qk -94.3/pd+0.94
+test graph 416 K4: base T 100.0  pen/inp -0.2/pd+0.00  pen/qk -1.1/pd+0.01
+test graph 417 K3: base T 69.6  t1/inp +23.7/pd-0.24  t1/pro +30.3/pd-0.30  t1/qk +29.8/pd-0.30  pen/inp -69.6/pd+0.70  pen/qk -69.6/pd+0.70
+written: /Users/ecaterina/Developer/papers/latent-coconut-idk/phoenix/results/seed0/addition_pilot_wide.json

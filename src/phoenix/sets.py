@@ -24,8 +24,10 @@ TEST_OFFSET = 1_000_000
 PILOT = list(range(400, 410))
 N100 = list(range(0, 100))
 HELDOUT = list(range(100, 400))
-MODES = ("pilot", "n100", "heldout")
-SETS = {"pilot": PILOT, "n100": N100, "heldout": HELDOUT}
+POOL = list(range(0, 400))          # experiment 13: the graphs that qualify are used
+PILOT_WIDE = list(range(400, 419))  # experiment 13: its pilot
+MODES = ("pilot", "n100", "heldout", "pool", "pilot_wide")
+SETS = {"pilot": PILOT, "n100": N100, "heldout": HELDOUT, "pool": POOL, "pilot_wide": PILOT_WIDE}
 
 
 def load_train():

@@ -212,6 +212,25 @@ def main():
     res = path_deletion.run(runner, recips, train, probe)
     assert {"path_mid/input_embedding", "path_mid/probe", "path_mid/random_matched"} <= set(res["cells"])
     dump("path_deletion", res)
+
+    print("addition (experiment 13; random probe basis)")
+    import addition
+    add_recips = [(gi, test[gi], Prompt.from_sample(test[gi], test_pin(gi, 0))) for gi in range(400, 419)]
+    add_recips = [r for r in add_recips if all(p["qualifies"] for p in addition.pick_nodes(r[2])[0].values())][:2]
+    res = addition.run(runner, add_recips, train, probe)
+    assert len(res["rows"]) == 2 and all(r["cells"]["self_transplant"]["dT"] == 0.0 for r in res["rows"])
+    assert {"add/t1/decoy_side/input_embedding/0.2", "add/t1/random_matched/probe/0.1", "add/t1/neutral/qk/0.8",
+            "add/pen/decoy_side/qk/0.4", "add/pen/random_matched/input_embedding/0.8"} <= set(res["cells"])
+    assert not any(c.startswith("add/pen/") and "/probe/" in c for c in res["cells"])
+    for r in res["rows"]:
+        for n, c in r["cells"].items():
+            if n.startswith("add/"):
+                assert abs(c["cos_to_unedited"]) <= 1 + 1e-5 and c["attn_node_after"] is not None
+                assert abs(c["added_over_length"] - float(n.rsplit("/", 1)[1])) < 1e-4
+        assert "natural_share" in r["meta"]["t1"]
+    assert "minus_random_matched" in res["summary"]["addition"]["add/t1/decoy_side/qk/0.4"]
+    assert res["summary"]["by_K"]
+    dump("addition", res)
     print("SMOKE: PASS")
 
 

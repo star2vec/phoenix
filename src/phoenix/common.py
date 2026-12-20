@@ -36,7 +36,8 @@ def make_parser(desc):
     p.add_argument("--device", default="mps")
     p.add_argument("--mode", choices=MODES, default="pilot",
                    help="pilot = test graphs 400-409; n100 = test graphs 0-99; "
-                        "heldout = test graphs 100-399 (experiment 8's held-out check)")
+                        "heldout = test graphs 100-399 (experiment 8's held-out check); "
+                        "pool = test graphs 0-399 and pilot_wide = 400-418 (experiment 13)")
     p.add_argument("--seed", type=int, default=0,
                    help="base seed for pinned serializations and random draws")
     return p
