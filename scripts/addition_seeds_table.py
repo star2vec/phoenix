@@ -3,9 +3,10 @@ switched as the main number. Reads the per-graph rows of each seed's
 addition_pool.json only; writes results/addition_switch_summary.json and
 prints markdown tables.
 
-An answer switched on a graph when the unedited model answers the target
-(probability above 0.5) and the edited model answers the decoy (probability
-above 0.5). The share is over all graphs the cell ran on. This differs from
+An answer switched on a graph when the unedited model's top answer is the
+target and the edited model's top answer is the decoy (src/phoenix/switched.py,
+the one definition every table and figure uses). The share is over all graphs
+the cell ran on. This differs from
 the -50 rule on the change in T where the model starts naming other nodes: T
 only compares target and decoy, so it can fall without the decoy being named.
 The -50 share is kept beside it.
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "phoenix"))
 
 from stats import FLIP_CUT, bootstrap  # noqa: E402
+from switched import switched  # noqa: E402
 
 NODES = ("decoy_side", "random_matched", "neutral", "reached")
 BASES = {"t1": ("input_embedding", "probe", "qk"), "pen": ("input_embedding", "qk")}
@@ -31,10 +33,6 @@ GROUPS = (("pen", None, "Step before last"), ("t1", None, "Thought 1, all graphs
           ("t1", 3, "Thought 1, three-step graphs"), ("t1", 4, "Thought 1, four-step graphs"))
 EXTRA = ("e", "p_watch", "attn_node_gain", "attn_path_change", "child_readout_gain",
          "frac_children_as_reached", "frac_children_as_reached_before", "decoy_final_readout_gain", "dT", "d_p_decoy")
-
-
-def switched(row, cell):
-    return float(row["baseline"]["p_target"] > 0.5 and cell["p_decoy"] > 0.5)
 
 
 def mean_iv(x):
@@ -100,7 +98,7 @@ def one_seed(R):
 
 def main():
     seeds = sys.argv[1:] or ["seed0", "seed1", "seed2", "seed3"]
-    out = {"switched_means": "unedited answers the target (p > 0.5) and edited answers the decoy (p > 0.5); share over all graphs of the cell",
+    out = {"switched_means": "the unedited model's top answer is the target and the edited model's top answer is the decoy; share over all graphs of the cell",
            "files": [f"results/{s}/addition_pool.json" for s in seeds], "seeds": {}}
     for s in seeds:
         out["seeds"][s] = one_seed(json.load(open(ROOT / "results" / s / "addition_pool.json")))

@@ -1,0 +1,909 @@
+{
+ "switched_means": "the unedited model's top answer is the target and the edited model's top answer is the decoy",
+ "seeds": {
+  "seed0": {
+   "baseline_subtraction: one path node at step 1, input embedding": {
+    "file": "results/seed0/baseline_subtraction_n100.json",
+    "cell": "subtract_answer/input_embedding",
+    "control": "subtract_answer/random_matched",
+    "removal": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.08823529411764706,
+     "n": 68,
+     "fell_50_or_more": 0.04411764705882353
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.1791044776119403,
+     "lo": 0.08955223880597014,
+     "hi": 0.2835820895522388,
+     "n": 67,
+     "fell_50_or_more": 0.19402985074626866
+    },
+    "removal_minus_random": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.08823529411764706,
+     "n": 68
+    }
+   },
+   "baseline_subtraction: one path node at step 1, probe": {
+    "file": "results/seed0/baseline_subtraction_n100.json",
+    "cell": "subtract_answer/probe",
+    "control": "subtract_answer/random_matched",
+    "removal": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.10294117647058823,
+     "n": 68,
+     "fell_50_or_more": 0.029411764705882353
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.1791044776119403,
+     "lo": 0.08955223880597014,
+     "hi": 0.2835820895522388,
+     "n": 67,
+     "fell_50_or_more": 0.19402985074626866
+    },
+    "removal_minus_random": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.10294117647058823,
+     "n": 68
+    }
+   },
+   "path_deletion: every path node at every middle step, input embedding": {
+    "file": "results/seed0/path_deletion_n100.json",
+    "cell": "path_mid/input_embedding",
+    "control": "path_mid/random_matched",
+    "removal": {
+     "point": 0.07,
+     "lo": 0.03,
+     "hi": 0.13,
+     "n": 100,
+     "fell_50_or_more": 0.06
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 100,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.17346938775510204,
+     "lo": 0.10204081632653061,
+     "hi": 0.24489795918367346,
+     "n": 98,
+     "fell_50_or_more": 0.19387755102040816
+    },
+    "removal_minus_random": {
+     "point": 0.07,
+     "lo": 0.03,
+     "hi": 0.13,
+     "n": 100
+    }
+   },
+   "path_deletion: every path node at every middle step, probe": {
+    "file": "results/seed0/path_deletion_n100.json",
+    "cell": "path_mid/probe",
+    "control": "path_mid/random_matched",
+    "removal": {
+     "point": 0.04,
+     "lo": 0.01,
+     "hi": 0.08,
+     "n": 100,
+     "fell_50_or_more": 0.04
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 100,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.17346938775510204,
+     "lo": 0.10204081632653061,
+     "hi": 0.24489795918367346,
+     "n": 98,
+     "fell_50_or_more": 0.19387755102040816
+    },
+    "removal_minus_random": {
+     "point": 0.04,
+     "lo": 0.01,
+     "hi": 0.08,
+     "n": 100
+    }
+   },
+   "inlp_arm: one path node at step 1, first INLP direction": {
+    "file": "results/seed0/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp_first",
+    "control": "subtract_answer/inlp_random_matched",
+    "removal": {
+     "point": 0.058823529411764705,
+     "lo": 0.014705882352941176,
+     "hi": 0.11764705882352941,
+     "n": 68,
+     "fell_50_or_more": 0.04411764705882353
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.1791044776119403,
+     "lo": 0.08955223880597014,
+     "hi": 0.2835820895522388,
+     "n": 67,
+     "fell_50_or_more": 0.19402985074626866
+    },
+    "removal_minus_random": {
+     "point": 0.058823529411764705,
+     "lo": 0.014705882352941176,
+     "hi": 0.11764705882352941,
+     "n": 68
+    }
+   },
+   "inlp_arm: one path node at step 1, full INLP span": {
+    "file": "results/seed0/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp",
+    "control": "subtract_answer/inlp_random_matched",
+    "removal": {
+     "point": 0.1323529411764706,
+     "lo": 0.058823529411764705,
+     "hi": 0.22058823529411764,
+     "n": 68,
+     "fell_50_or_more": 0.14705882352941177
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.1791044776119403,
+     "lo": 0.08955223880597014,
+     "hi": 0.2835820895522388,
+     "n": 67,
+     "fell_50_or_more": 0.19402985074626866
+    },
+    "removal_minus_random": {
+     "point": 0.1323529411764706,
+     "lo": 0.058823529411764705,
+     "hi": 0.22058823529411764,
+     "n": 68
+    }
+   },
+   "inlp_arm: one path node at step 1, full INLP span (size-matched control)": {
+    "file": "results/seed0/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp",
+    "control": "subtract_answer/inlp_random_sizematched",
+    "removal": {
+     "point": 0.1323529411764706,
+     "lo": 0.058823529411764705,
+     "hi": 0.22058823529411764,
+     "n": 68,
+     "fell_50_or_more": 0.14705882352941177
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.1791044776119403,
+     "lo": 0.08955223880597014,
+     "hi": 0.2835820895522388,
+     "n": 67,
+     "fell_50_or_more": 0.19402985074626866
+    },
+    "removal_minus_random": {
+     "point": 0.1323529411764706,
+     "lo": 0.058823529411764705,
+     "hi": 0.22058823529411764,
+     "n": 68
+    }
+   }
+  },
+  "seed1": {
+   "baseline_subtraction: one path node at step 1, input embedding": {
+    "file": "results/seed1/baseline_subtraction_n100.json",
+    "cell": "subtract_answer/input_embedding",
+    "control": "subtract_answer/random_matched",
+    "removal": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.10294117647058823,
+     "n": 68,
+     "fell_50_or_more": 0.04411764705882353
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.23880597014925373,
+     "lo": 0.13432835820895522,
+     "hi": 0.34328358208955223,
+     "n": 67,
+     "fell_50_or_more": 0.2835820895522388
+    },
+    "removal_minus_random": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.10294117647058823,
+     "n": 68
+    }
+   },
+   "baseline_subtraction: one path node at step 1, probe": {
+    "file": "results/seed1/baseline_subtraction_n100.json",
+    "cell": "subtract_answer/probe",
+    "control": "subtract_answer/random_matched",
+    "removal": {
+     "point": 0.029411764705882353,
+     "lo": 0.0,
+     "hi": 0.07352941176470588,
+     "n": 68,
+     "fell_50_or_more": 0.029411764705882353
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.23880597014925373,
+     "lo": 0.13432835820895522,
+     "hi": 0.34328358208955223,
+     "n": 67,
+     "fell_50_or_more": 0.2835820895522388
+    },
+    "removal_minus_random": {
+     "point": 0.029411764705882353,
+     "lo": 0.0,
+     "hi": 0.07352941176470588,
+     "n": 68
+    }
+   },
+   "path_deletion: every path node at every middle step, input embedding": {
+    "file": "results/seed1/path_deletion_n100.json",
+    "cell": "path_mid/input_embedding",
+    "control": "path_mid/random_matched",
+    "removal": {
+     "point": 0.12,
+     "lo": 0.06,
+     "hi": 0.19,
+     "n": 100,
+     "fell_50_or_more": 0.12
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 100,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.22448979591836735,
+     "lo": 0.14285714285714285,
+     "hi": 0.3163265306122449,
+     "n": 98,
+     "fell_50_or_more": 0.25510204081632654
+    },
+    "removal_minus_random": {
+     "point": 0.12,
+     "lo": 0.06,
+     "hi": 0.19,
+     "n": 100
+    }
+   },
+   "path_deletion: every path node at every middle step, probe": {
+    "file": "results/seed1/path_deletion_n100.json",
+    "cell": "path_mid/probe",
+    "control": "path_mid/random_matched",
+    "removal": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.1,
+     "n": 100,
+     "fell_50_or_more": 0.05
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 100,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.22448979591836735,
+     "lo": 0.14285714285714285,
+     "hi": 0.3163265306122449,
+     "n": 98,
+     "fell_50_or_more": 0.25510204081632654
+    },
+    "removal_minus_random": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.1,
+     "n": 100
+    }
+   },
+   "inlp_arm: one path node at step 1, first INLP direction": {
+    "file": "results/seed1/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp_first",
+    "control": "subtract_answer/inlp_random_matched",
+    "removal": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.10294117647058823,
+     "n": 68,
+     "fell_50_or_more": 0.04411764705882353
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.23880597014925373,
+     "lo": 0.13432835820895522,
+     "hi": 0.34328358208955223,
+     "n": 67,
+     "fell_50_or_more": 0.2835820895522388
+    },
+    "removal_minus_random": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.10294117647058823,
+     "n": 68
+    }
+   },
+   "inlp_arm: one path node at step 1, full INLP span": {
+    "file": "results/seed1/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp",
+    "control": "subtract_answer/inlp_random_matched",
+    "removal": {
+     "point": 0.17647058823529413,
+     "lo": 0.08823529411764706,
+     "hi": 0.2647058823529412,
+     "n": 68,
+     "fell_50_or_more": 0.19117647058823528
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.23880597014925373,
+     "lo": 0.13432835820895522,
+     "hi": 0.34328358208955223,
+     "n": 67,
+     "fell_50_or_more": 0.2835820895522388
+    },
+    "removal_minus_random": {
+     "point": 0.17647058823529413,
+     "lo": 0.08823529411764706,
+     "hi": 0.2647058823529412,
+     "n": 68
+    }
+   },
+   "inlp_arm: one path node at step 1, full INLP span (size-matched control)": {
+    "file": "results/seed1/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp",
+    "control": "subtract_answer/inlp_random_sizematched",
+    "removal": {
+     "point": 0.17647058823529413,
+     "lo": 0.08823529411764706,
+     "hi": 0.2647058823529412,
+     "n": 68,
+     "fell_50_or_more": 0.19117647058823528
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.23880597014925373,
+     "lo": 0.13432835820895522,
+     "hi": 0.34328358208955223,
+     "n": 67,
+     "fell_50_or_more": 0.2835820895522388
+    },
+    "removal_minus_random": {
+     "point": 0.17647058823529413,
+     "lo": 0.08823529411764706,
+     "hi": 0.2647058823529412,
+     "n": 68
+    }
+   }
+  },
+  "seed2": {
+   "baseline_subtraction: one path node at step 1, input embedding": {
+    "file": "results/seed2/baseline_subtraction_n100.json",
+    "cell": "subtract_answer/input_embedding",
+    "control": "subtract_answer/random_matched",
+    "removal": {
+     "point": 0.014705882352941176,
+     "lo": 0.0,
+     "hi": 0.04411764705882353,
+     "n": 68,
+     "fell_50_or_more": 0.014705882352941176
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.29850746268656714,
+     "lo": 0.19402985074626866,
+     "hi": 0.417910447761194,
+     "n": 67,
+     "fell_50_or_more": 0.29850746268656714
+    },
+    "removal_minus_random": {
+     "point": 0.014705882352941176,
+     "lo": 0.0,
+     "hi": 0.04411764705882353,
+     "n": 68
+    }
+   },
+   "baseline_subtraction: one path node at step 1, probe": {
+    "file": "results/seed2/baseline_subtraction_n100.json",
+    "cell": "subtract_answer/probe",
+    "control": "subtract_answer/random_matched",
+    "removal": {
+     "point": 0.07352941176470588,
+     "lo": 0.014705882352941176,
+     "hi": 0.14705882352941177,
+     "n": 68,
+     "fell_50_or_more": 0.07352941176470588
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.29850746268656714,
+     "lo": 0.19402985074626866,
+     "hi": 0.417910447761194,
+     "n": 67,
+     "fell_50_or_more": 0.29850746268656714
+    },
+    "removal_minus_random": {
+     "point": 0.07352941176470588,
+     "lo": 0.014705882352941176,
+     "hi": 0.14705882352941177,
+     "n": 68
+    }
+   },
+   "path_deletion: every path node at every middle step, input embedding": {
+    "file": "results/seed2/path_deletion_n100.json",
+    "cell": "path_mid/input_embedding",
+    "control": "path_mid/random_matched",
+    "removal": {
+     "point": 0.09,
+     "lo": 0.04,
+     "hi": 0.15,
+     "n": 100,
+     "fell_50_or_more": 0.09
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 100,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.25510204081632654,
+     "lo": 0.17346938775510204,
+     "hi": 0.3469387755102041,
+     "n": 98,
+     "fell_50_or_more": 0.25510204081632654
+    },
+    "removal_minus_random": {
+     "point": 0.09,
+     "lo": 0.04,
+     "hi": 0.15,
+     "n": 100
+    }
+   },
+   "path_deletion: every path node at every middle step, probe": {
+    "file": "results/seed2/path_deletion_n100.json",
+    "cell": "path_mid/probe",
+    "control": "path_mid/random_matched",
+    "removal": {
+     "point": 0.07,
+     "lo": 0.03,
+     "hi": 0.12,
+     "n": 100,
+     "fell_50_or_more": 0.07
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 100,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.25510204081632654,
+     "lo": 0.17346938775510204,
+     "hi": 0.3469387755102041,
+     "n": 98,
+     "fell_50_or_more": 0.25510204081632654
+    },
+    "removal_minus_random": {
+     "point": 0.07,
+     "lo": 0.03,
+     "hi": 0.12,
+     "n": 100
+    }
+   },
+   "inlp_arm: one path node at step 1, first INLP direction": {
+    "file": "results/seed2/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp_first",
+    "control": "subtract_answer/inlp_random_matched",
+    "removal": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.08823529411764706,
+     "n": 68,
+     "fell_50_or_more": 0.04411764705882353
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.29850746268656714,
+     "lo": 0.19402985074626866,
+     "hi": 0.417910447761194,
+     "n": 67,
+     "fell_50_or_more": 0.29850746268656714
+    },
+    "removal_minus_random": {
+     "point": 0.04411764705882353,
+     "lo": 0.0,
+     "hi": 0.08823529411764706,
+     "n": 68
+    }
+   },
+   "inlp_arm: one path node at step 1, full INLP span": {
+    "file": "results/seed2/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp",
+    "control": "subtract_answer/inlp_random_matched",
+    "removal": {
+     "point": 0.20588235294117646,
+     "lo": 0.11764705882352941,
+     "hi": 0.3088235294117647,
+     "n": 68,
+     "fell_50_or_more": 0.20588235294117646
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.29850746268656714,
+     "lo": 0.19402985074626866,
+     "hi": 0.417910447761194,
+     "n": 67,
+     "fell_50_or_more": 0.29850746268656714
+    },
+    "removal_minus_random": {
+     "point": 0.20588235294117646,
+     "lo": 0.11764705882352941,
+     "hi": 0.3088235294117647,
+     "n": 68
+    }
+   },
+   "inlp_arm: one path node at step 1, full INLP span (size-matched control)": {
+    "file": "results/seed2/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp",
+    "control": "subtract_answer/inlp_random_sizematched",
+    "removal": {
+     "point": 0.20588235294117646,
+     "lo": 0.11764705882352941,
+     "hi": 0.3088235294117647,
+     "n": 68,
+     "fell_50_or_more": 0.20588235294117646
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.29850746268656714,
+     "lo": 0.19402985074626866,
+     "hi": 0.417910447761194,
+     "n": 67,
+     "fell_50_or_more": 0.29850746268656714
+    },
+    "removal_minus_random": {
+     "point": 0.20588235294117646,
+     "lo": 0.11764705882352941,
+     "hi": 0.3088235294117647,
+     "n": 68
+    }
+   }
+  },
+  "seed3": {
+   "baseline_subtraction: one path node at step 1, input embedding": {
+    "file": "results/seed3/baseline_subtraction_n100.json",
+    "cell": "subtract_answer/input_embedding",
+    "control": "subtract_answer/random_matched",
+    "removal": {
+     "point": 0.058823529411764705,
+     "lo": 0.014338235294118295,
+     "hi": 0.11764705882352941,
+     "n": 68,
+     "fell_50_or_more": 0.058823529411764705
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.26865671641791045,
+     "lo": 0.16417910447761194,
+     "hi": 0.3880597014925373,
+     "n": 67,
+     "fell_50_or_more": 0.2537313432835821
+    },
+    "removal_minus_random": {
+     "point": 0.058823529411764705,
+     "lo": 0.014338235294118295,
+     "hi": 0.11764705882352941,
+     "n": 68
+    }
+   },
+   "baseline_subtraction: one path node at step 1, probe": {
+    "file": "results/seed3/baseline_subtraction_n100.json",
+    "cell": "subtract_answer/probe",
+    "control": "subtract_answer/random_matched",
+    "removal": {
+     "point": 0.014705882352941176,
+     "lo": 0.0,
+     "hi": 0.04411764705882353,
+     "n": 68,
+     "fell_50_or_more": 0.014705882352941176
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.26865671641791045,
+     "lo": 0.16417910447761194,
+     "hi": 0.3880597014925373,
+     "n": 67,
+     "fell_50_or_more": 0.2537313432835821
+    },
+    "removal_minus_random": {
+     "point": 0.014705882352941176,
+     "lo": 0.0,
+     "hi": 0.04411764705882353,
+     "n": 68
+    }
+   },
+   "path_deletion: every path node at every middle step, input embedding": {
+    "file": "results/seed3/path_deletion_n100.json",
+    "cell": "path_mid/input_embedding",
+    "control": "path_mid/random_matched",
+    "removal": {
+     "point": 0.12,
+     "lo": 0.06,
+     "hi": 0.18,
+     "n": 100,
+     "fell_50_or_more": 0.12
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 100,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.2857142857142857,
+     "lo": 0.19387755102040816,
+     "hi": 0.37755102040816324,
+     "n": 98,
+     "fell_50_or_more": 0.2755102040816326
+    },
+    "removal_minus_random": {
+     "point": 0.12,
+     "lo": 0.06,
+     "hi": 0.18,
+     "n": 100
+    }
+   },
+   "path_deletion: every path node at every middle step, probe": {
+    "file": "results/seed3/path_deletion_n100.json",
+    "cell": "path_mid/probe",
+    "control": "path_mid/random_matched",
+    "removal": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.1,
+     "n": 100,
+     "fell_50_or_more": 0.03
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 100,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.2857142857142857,
+     "lo": 0.19387755102040816,
+     "hi": 0.37755102040816324,
+     "n": 98,
+     "fell_50_or_more": 0.2755102040816326
+    },
+    "removal_minus_random": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.1,
+     "n": 100
+    }
+   },
+   "inlp_arm: one path node at step 1, first INLP direction": {
+    "file": "results/seed3/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp_first",
+    "control": "subtract_answer/inlp_random_matched",
+    "removal": {
+     "point": 0.014705882352941176,
+     "lo": 0.0,
+     "hi": 0.04411764705882353,
+     "n": 68,
+     "fell_50_or_more": 0.014705882352941176
+    },
+    "random": {
+     "point": 0.014705882352941176,
+     "lo": 0.0,
+     "hi": 0.04411764705882353,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.26865671641791045,
+     "lo": 0.16417910447761194,
+     "hi": 0.3880597014925373,
+     "n": 67,
+     "fell_50_or_more": 0.2537313432835821
+    },
+    "removal_minus_random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68
+    }
+   },
+   "inlp_arm: one path node at step 1, full INLP span": {
+    "file": "results/seed3/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp",
+    "control": "subtract_answer/inlp_random_matched",
+    "removal": {
+     "point": 0.11764705882352941,
+     "lo": 0.04411764705882353,
+     "hi": 0.19117647058823528,
+     "n": 68,
+     "fell_50_or_more": 0.11764705882352941
+    },
+    "random": {
+     "point": 0.014705882352941176,
+     "lo": 0.0,
+     "hi": 0.04411764705882353,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.26865671641791045,
+     "lo": 0.16417910447761194,
+     "hi": 0.3880597014925373,
+     "n": 67,
+     "fell_50_or_more": 0.2537313432835821
+    },
+    "removal_minus_random": {
+     "point": 0.10294117647058823,
+     "lo": 0.04411764705882353,
+     "hi": 0.17647058823529413,
+     "n": 68
+    }
+   },
+   "inlp_arm: one path node at step 1, full INLP span (size-matched control)": {
+    "file": "results/seed3/inlp_arm_n100.json",
+    "cell": "subtract_answer/inlp",
+    "control": "subtract_answer/inlp_random_sizematched",
+    "removal": {
+     "point": 0.11764705882352941,
+     "lo": 0.04411764705882353,
+     "hi": 0.19117647058823528,
+     "n": 68,
+     "fell_50_or_more": 0.11764705882352941
+    },
+    "random": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 68,
+     "fell_50_or_more": 0.0
+    },
+    "same_answer_donor": {
+     "point": 0.26865671641791045,
+     "lo": 0.16417910447761194,
+     "hi": 0.3880597014925373,
+     "n": 67,
+     "fell_50_or_more": 0.2537313432835821
+    },
+    "removal_minus_random": {
+     "point": 0.11764705882352941,
+     "lo": 0.04411764705882353,
+     "hi": 0.19117647058823528,
+     "n": 68
+    }
+   }
+  }
+ }
+}

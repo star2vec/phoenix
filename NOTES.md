@@ -36,6 +36,24 @@ the original checkpoints is needed.
 
 ## Status
 
+- Experiment 13 (2026-12-20): the mirror of the removals, on four seeds
+  (`results/seed<k>/addition_pool.json`, test graphs 0-399; summary in
+  `results/addition_switch_summary.json`; figure `post/figs/adding.png`).
+  Adding an unreached node that leads to the decoy to the thought at the
+  step before last, at about a real node's size in the attention
+  directions, switches 0.61 to 0.73 of answers to the decoy. A random
+  direction of the same size switches 0.00 to 0.01, an unreached node that
+  leads to neither candidate 0.05 to 0.10, an already reached node 0.05 to
+  0.09. In the input embedding and probe directions a real-size add
+  switches 0.00 to 0.04; only an add three to five times that size switches
+  answers. At thought 1 the effect is weaker (about half of answers) and the
+  controls move more. See the experiment 13 block for where each statement
+  holds on all four seeds and where it does not.
+- One definition of "the answer switched" from 2026-12-20
+  (`src/phoenix/switched.py`): the unedited model's top answer is the target
+  and the edited model's top answer is the decoy. Older blocks below still
+  report the earlier count (T fell by 50 or more), which also counts graphs
+  where the model starts naming other nodes.
 - Experiments 11 and 12 (2026-10-06): the v1 INLP arm and whole-path
   deletion, rerun on seeds 0 and 1. Full INLP removal at step 1 keeps the
   median (-0.06, -0.28) but flips 0.15 and 0.19 of graphs to the decoy, where
@@ -2814,11 +2832,12 @@ Full-run outcome (seeds 0 to 3, test graphs 0-399: 241 graphs at the step
 before last, 125 of them also at thought 1; `results/seed<k>/addition_pool.json`;
 all numbers below from `results/addition_switch_summary.json`, written by
 `scripts/addition_seeds_table.py`). The main number is the share of answers
-that switched: the unedited model answers the target and the edited model
-answers the decoy, over all graphs of the cell. This is stricter than the
+that switched: the unedited model's top answer is the target and the edited
+model's top answer is the decoy (`src/phoenix/switched.py`), over all graphs
+of the cell. This is stricter than the
 -50 rule on T, which also counts graphs where the model starts naming other
 nodes (reached node, step before last, attention directions, strength 0.8,
-seed 0: 0.14 by the -50 rule, 0.04 switched). Numbers are given in seed order
+seed 0: 0.14 by the -50 rule, 0.05 switched). Numbers are given in seed order
 0, 1, 2, 3. Self-transplant exactly zero on all four seeds; reserialized mean
 change in T -0.1, +0.2, +1.0, -0.1; same-answer donor flips 0.15, 0.21,
 0.21, 0.24 by the -50 rule.
@@ -2827,11 +2846,11 @@ The four statements, each checked on all four seeds:
 1. Adding a node at about its real size in the attention directions switches
    most answers when the node leads to the decoy. Holds at the step before
    last on all four seeds: at strength 0.8 (real size there is a median 0.69,
-   0.94, 0.86, 0.83 of the thought's length) 0.61, 0.67, 0.73, 0.64 of
-   answers switch, against 0.00 to 0.01 for the random direction, 0.04 to
-   0.07 for the neutral node and 0.04 to 0.08 for the reached node. It is
+   0.94, 0.86, 0.83 of the thought's length) 0.61, 0.68, 0.73, 0.64 of
+   answers switch, against 0.00 to 0.01 for the random direction, 0.05 to
+   0.10 for the neutral node and 0.05 to 0.09 for the reached node. It is
    graded: 0.19 to 0.27 at 0.4, 0.02 to 0.06 at 0.2. Does not hold as "most"
-   at thought 1: 0.53, 0.48, 0.64, 0.58 (about half; real size there is 1.03
+   at thought 1: 0.53, 0.48, 0.64, 0.59 (about half; real size there is 1.03
    to 1.13, so 0.8 is a little under it), and 0.40, 0.40, 0.55, 0.50 on the
    40 four-step graphs.
 2. The neutral node is followed too but rarely changes the answer. Followed
@@ -2840,32 +2859,32 @@ The four statements, each checked on all four seeds:
    next thought (0.23 to 0.26 unedited; 0.36 to 0.39 under the random
    direction), and their readout rises as much as the decoy-side node's
    children's (+3.9 to +4.4 against +3.1 to +3.8). Rarely switching to the
-   decoy holds on all four seeds at the step before last (0.04 to 0.07). But
+   decoy holds on all four seeds at the step before last (0.05 to 0.10). But
    "rarely changes the answer" does not hold as written: on 0.16, 0.12, 0.13,
    0.21 of graphs the model names some other node, and the neutral node's
    children get 0.14 to 0.18 of the answer probability. At strength 0.4 both
    are near zero (switched 0.01 to 0.02, other node named 0.00 to 0.02). At
-   thought 1 the neutral node switches more answers: 0.16, 0.10, 0.18, 0.09.
+   thought 1 the neutral node switches more answers: 0.16, 0.10, 0.19, 0.10.
 3. In the input embedding and probe directions a node of real size does
    almost nothing. Holds on all four seeds at both steps. Real size is a
    median 0.16 to 0.29 of the thought's length; at strength 0.2 the share
-   switched is 0.00 to 0.03 in every cell. Attention does move a little
+   switched is 0.00 to 0.04 in every cell. Attention does move a little
    (+0.14 to +0.37 onto the added node's edges against +0.00 for the random
    direction; a really reached node gets about 3). At three to five times
-   real size (0.8) these directions do switch answers: input embedding 0.37,
-   0.44, 0.26, 0.32 at the step before last and 0.24, 0.20, 0.15, 0.20 at
+   real size (0.8) these directions do switch answers: input embedding 0.38,
+   0.44, 0.26, 0.32 at the step before last and 0.24, 0.20, 0.16, 0.21 at
    thought 1; probe 0.33, 0.33, 0.55, 0.46.
 4. Thought 1 is weaker and its controls move more. Weaker holds on all four
    seeds, compared on the same 125 graphs at 0.8 in the attention directions:
-   0.53, 0.48, 0.64, 0.58 at thought 1 against 0.62, 0.70, 0.74, 0.69 at the
+   0.53, 0.48, 0.64, 0.59 at thought 1 against 0.62, 0.70, 0.74, 0.69 at the
    step before last (each seed's interval for the difference excludes zero),
-   and the same in the input embedding. The reached node moves more at
-   thought 1 on all four seeds (0.13, 0.24, 0.22, 0.16 against 0.06, 0.01,
-   0.07, 0.09 on the 68 graphs that have one at both steps; the interval
-   excludes zero on seeds 1 and 2 only). The neutral node moves more on three
-   seeds, not on seed 1 (0.16, 0.10, 0.18, 0.09 against 0.05, 0.10, 0.11,
-   0.05). The decoy-side node stays well above both controls at thought 1 on
-   every seed (0.37 to 0.49 beyond the neutral node).
+   and the same direction in the input embedding. The reached node moves more
+   at thought 1 on all four seeds (0.16, 0.25, 0.22, 0.16 against 0.06, 0.04,
+   0.10, 0.10 on the 68 graphs that have one at both steps; the interval
+   excludes zero on seeds 0 and 1 only). The neutral node moves more on three
+   seeds, not on seed 1 (0.16, 0.10, 0.19, 0.10 against 0.05, 0.10, 0.12,
+   0.06). The decoy-side node stays well above both controls at thought 1 on
+   every seed (0.37 to 0.50 beyond the neutral node).
 
 Two corrections to what was written before the run.
 - The tie prediction was wrong. The decoy-side node gives a switch on part
@@ -2876,7 +2895,7 @@ Two corrections to what was written before the run.
   path edge (-1.5 to -2.0 at 0.8 in the attention directions at the step
   before last, against -0.2 to -0.3 for the random direction).
 - "Input embedding and probe directions do nothing" is right only at real
-  size (statement 3). At 0.8 they switch 0.15 to 0.55 of answers, and
+  size (statement 3). At 0.8 they switch 0.16 to 0.55 of answers, and
   attention onto the added node's edges rises by +1.5 to +4.2, against
   +0.0 to +0.1 for the random direction.
 
@@ -2939,7 +2958,10 @@ seeds. Result files: `results/<run>/<driver>_<mode>.json`.
   `tracing.py`, `cache_patch.py`, `masking.py` (experiment 5), `recovery.py`
   (experiments 6 and 6b); `qk_cells.py` holds the query-key cells;
   `addition.py` (experiment 13: adding an unreached node; its node rules are
-  `pick_nodes`, counted by `scripts/addition_count.py`);
+  `pick_nodes`, counted by `scripts/addition_count.py`; four-seed table by
+  `scripts/addition_seeds_table.py`); `switched.py` (the one definition of a
+  switched answer; `scripts/removal_switch_table.py` applies it to the three
+  identity-removal experiments);
   `relabel.py` the amendment relabelers; `evaluate.py`, `fit_probes.py`,
   `fit_jlens.py` the experiment-0 fits.
 - GPT-2 path (experiment 7): `nl.py` (natural-language prompts, layout from
