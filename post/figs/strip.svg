@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 160" width="800" height="160">
+<defs>
+<filter id="blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f1fb"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#86b6ef" stop-opacity="0.34"/><stop offset="1" stop-color="#86b6ef" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="160" fill="#ffffff"/>
+<rect x="60.0" y="42.0" width="128" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
+<text x="124.0" y="75.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">graph and</text>
+<text x="124.0" y="96.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">question</text>
+<line x1="193.0" y1="80.0" x2="206.8" y2="80.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="214.0,80.0 205.0,84.5 205.0,75.5" fill="#52514e"/>
+<rect x="218.0" y="42.0" width="96" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
+<text x="266.0" y="86.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thought 1</text>
+<line x1="319.0" y1="80.0" x2="332.8" y2="80.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="340.0,80.0 331.0,84.5 331.0,75.5" fill="#52514e"/>
+<rect x="349.0" y="37.0" width="104" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
+<rect x="344.0" y="42.0" width="104" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
+<text x="396.0" y="75.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">middle</text>
+<text x="396.0" y="96.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thoughts</text>
+<line x1="458.0" y1="80.0" x2="466.8" y2="80.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="474.0,80.0 465.0,84.5 465.0,75.5" fill="#52514e"/>
+<rect x="478.0" y="42.0" width="96" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
+<text x="526.0" y="75.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">last</text>
+<text x="526.0" y="96.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thought</text>
+<line x1="579.0" y1="80.0" x2="592.8" y2="80.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="600.0,80.0 591.0,84.5 591.0,75.5" fill="#52514e"/>
+<rect x="604.0" y="24.0" width="136" height="112" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
+<text x="672.0" y="53.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">answer</text>
+<text x="672.0" y="74.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">position</text>
+<rect x="617.0" y="96.0" width="110" height="28" rx="5" fill="#ffffff" stroke="#52514e" stroke-width="1.4"/>
+<text x="672.0" y="115.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#52514e">first-layer MLP</text>
+</svg>
