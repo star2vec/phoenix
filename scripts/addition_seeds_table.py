@@ -6,12 +6,15 @@ prints markdown tables.
 An answer switched on a graph when the unedited model's top answer is the
 target and the edited model's top answer is the decoy (src/phoenix/switched.py,
 the one definition every table and figure uses). The share is over all graphs
-the cell ran on. This differs from
+the cell ran on; with --correct, over the graphs the unedited model answers
+correctly (its top answer is the target), the denominator the post and its
+figures use, written to results/addition_switch_summary_correct.json. This
+differs from
 the -50 rule on the change in T where the model starts naming other nodes: T
 only compares target and decoy, so it can fall without the decoy being named.
 The -50 share is kept beside it.
 
-    .venv/bin/python scripts/addition_seeds_table.py seed0 seed1 seed2 seed3
+    .venv/bin/python scripts/addition_seeds_table.py [--correct] [seed0 seed1 seed2 seed3]
 """
 
 import json
@@ -24,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "phoenix"))
 
 from stats import FLIP_CUT, bootstrap  # noqa: E402
-from switched import switched  # noqa: E402
+from switched import candidates, switched  # noqa: E402
 
 NODES = ("decoy_side", "random_matched", "neutral", "reached")
 BASES = {"t1": ("input_embedding", "probe", "qk"), "pen": ("input_embedding", "qk")}
@@ -39,9 +42,10 @@ def mean_iv(x):
     return bootstrap(x, stat=np.mean)
 
 
-def one_seed(R):
-    rows, out = R["rows"], {"n_graphs": len(R["rows"]),
-                            "baseline_answers_target": sum(r["baseline"]["p_target"] > 0.5 for r in R["rows"])}
+def one_seed(R, correct_only=False):
+    rows = [r for r in R["rows"] if not correct_only or r["baseline"]["argmax"] == candidates(r["gi"])[0]]
+    out = {"n_graphs": len(rows),
+                            "baseline_answers_target": sum(r["baseline"]["p_target"] > 0.5 for r in rows)}
     for tag, K, title in GROUPS:
         rs = [r for r in rows if K is None or r["K"] == K]
         g = {}
@@ -97,12 +101,14 @@ def one_seed(R):
 
 
 def main():
-    seeds = sys.argv[1:] or ["seed0", "seed1", "seed2", "seed3"]
-    out = {"switched_means": "the unedited model's top answer is the target and the edited model's top answer is the decoy; share over all graphs of the cell",
+    correct_only = "--correct" in sys.argv
+    seeds = [a for a in sys.argv[1:] if a != "--correct"] or ["seed0", "seed1", "seed2", "seed3"]
+    over = "the graphs of the cell the unedited model answers correctly (top answer is the target)" if correct_only else "all graphs of the cell"
+    out = {"switched_means": f"the unedited model's top answer is the target and the edited model's top answer is the decoy; share over {over}",
            "files": [f"results/{s}/addition_pool.json" for s in seeds], "seeds": {}}
     for s in seeds:
-        out["seeds"][s] = one_seed(json.load(open(ROOT / "results" / s / "addition_pool.json")))
-    path = ROOT / "results" / "addition_switch_summary.json"
+        out["seeds"][s] = one_seed(json.load(open(ROOT / "results" / s / "addition_pool.json")), correct_only)
+    path = ROOT / "results" / ("addition_switch_summary_correct.json" if correct_only else "addition_switch_summary.json")
     json.dump(out, open(path, "w"), indent=1)
     D = out["seeds"]
     for s in seeds:

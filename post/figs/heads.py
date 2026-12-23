@@ -3,8 +3,9 @@
 
 One dot per attention head, read at the thought positions during the search:
 how well its attention over the edges matches the unshuffled run edge for edge
-(x) and place for place (y), thoughts held fixed. From-scratch model, seeds 0
-and 1 (results/seed<s>/heads_n100.json, query class intermediate_latent), and
+(x) and place for place (y), thoughts held fixed. The four trained models,
+test graphs 0-99, all graphs (results/seed<s>/heads_n100.json, query class
+intermediate_latent; the same driver, mode and graphs on all four), and
 the two public fine-tuned GPT-2 checkpoints in grey
 (results/gpt2_*/cells_n100.json, head_scores_search_latent). Only heads with
 at least --mass-cut of their attention on edges are drawn (protects "this head
@@ -21,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import style as S  # noqa: E402
 
-RUNS = ("seed0", "seed1")
+RUNS = ("seed0", "seed1", "seed2", "seed3")
 GPT2 = ("gpt2_dilgren", "gpt2_aswal")
 
 
@@ -42,8 +43,11 @@ def main():
     for layer, color in ((2, S.BLUE), (1, S.ORANGE)):
         es = [H[f"L{layer}H{h}/intermediate_latent"] for H in summaries for h in range(8)]
         es = [e for e in es if e["slot_mass_a"] and e["slot_mass_a"]["point"] >= args.mass_cut]
+        print(f"layer {layer}: {len(es)} heads of {8 * len(RUNS)} drawn; follows the edges "
+              f"{min(e['content_score']['point'] for e in es):.2f} to {max(e['content_score']['point'] for e in es):.2f}, "
+              f"stays in place {min(e['position_score']['point'] for e in es):.2f} to {max(e['position_score']['point'] for e in es):.2f}")
         ax.scatter([e["content_score"]["point"] for e in es], [e["position_score"]["point"] for e in es],
-                   s=70, color=color, edgecolors="white", linewidths=1.0, zorder=3, label=f"small model, layer {layer}")
+                   s=70, color=color, edgecolors="white", linewidths=1.0, zorder=3, label=f"trained models, layer {layer}")
     ax.text(1.0, -0.075, "follows the edges", fontsize=11, fontweight="bold", ha="right", va="top")
     ax.text(0.15, 0.97, "stays in place", fontsize=11, fontweight="bold", ha="left", va="center")
     S.ref_line(ax, y=0)

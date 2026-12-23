@@ -10,13 +10,15 @@ src/phoenix/switched.py). Four lines: an unreached node that leads to the
 other candidate, an unreached node that leads to neither candidate, a node
 the search has already reached, and a random direction of the same length.
 Left: the directions layer-2 attention uses to find the node's outgoing
-edges. Right: the node's input embedding. Small points are the four seeds,
-the line is their mean. 241 test graphs per seed (176 for the reached node).
+edges. Right: the node's input embedding. Small points are the four trained
+models, the line is their mean. Shares are over the graphs the unedited model
+answers correctly (225-229 of 241 test graphs per model; 162-168 of 176 for
+the reached node).
 The shaded band is the size a real reached node has in the thought (the
-range over seeds of the per-graph median).
+range over the four models of the per-graph median).
 
-Reads results/addition_switch_summary.json (written by
-scripts/addition_seeds_table.py from results/seed<s>/addition_pool.json).
+Reads results/addition_switch_summary_correct.json (written by
+scripts/addition_seeds_table.py --correct from results/seed<s>/addition_pool.json).
 
     .venv/bin/python post/figs/adding.py
 """
@@ -34,12 +36,12 @@ LINES = (("decoy_side", "node leading to the other candidate", S.BLUE, "o", "-")
          ("reached", "node already reached", S.INK_2, "^", "--"),
          ("random_matched", "random direction", S.GREY, "D", ":"))
 PANELS = (("qk", "Added in the attention directions"), ("input_embedding", "Added in the input embedding directions"))
-JITTER = (0.955, 0.985, 1.015, 1.045)  # one x offset per seed, multiplicative on the log axis
+JITTER = (0.955, 0.985, 1.015, 1.045)  # one x offset per trained model, multiplicative on the log axis
 
 
 def main():
     S.setup()
-    D = S.load("results/addition_switch_summary.json")["seeds"]
+    D = S.load("results/addition_switch_summary_correct.json")["seeds"]
     fig, axes = S.plt.subplots(1, 2, figsize=(S.WIDTH, 4.9), sharey=True, layout="constrained")
     xs = [float(s) for s in STRENGTHS]
     for ax, (basis, title) in zip(axes, PANELS):
@@ -66,8 +68,13 @@ def main():
     axes[0].set_ylabel("share of answers that switched\nto the other candidate")
     h, lab = axes[0].get_legend_handles_labels()
     fig.legend(h[::-1], lab[::-1], loc="outside upper center", ncol=2, handlelength=2.4, columnspacing=2.5, labelspacing=0.35)
-    axes[0].text(0.03, 0.96, "small points: the four seeds\nlines: their mean", transform=axes[0].transAxes,
+    axes[0].text(0.03, 0.96, "small points: each trained model\nlines: their mean", transform=axes[0].transAxes,
                  fontsize=10, color=S.INK_2, va="top", linespacing=1.25)
+    for node, *_ in LINES:
+        for basis, _ in PANELS:
+            print(f"{basis:16s} {node:15s} " + "  ".join(
+                f"{s}: " + "/".join(f"{100 * D[run][GROUP][f'{basis}/{s}'][node]['switched']['point']:.1f}" for run in S.SEEDS)
+                + f" (n {'/'.join(str(D[run][GROUP][f'{basis}/{s}'][node]['n']) for run in S.SEEDS)})" for s in STRENGTHS))
     S.save(fig, "adding.png")
 
 

@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """leftover.png: what still gets the answer right once the path's edges are hidden.
 
-Read in results/gaps_reanalysis.json (key experiment10), over the graphs the
-unedited model answers correctly (374 over four seeds, test graphs 0-99).
+Read in results/leftover_top_answer.json (written by
+scripts/leftover_top_answer.py from results/seed<s>/masking_leftover_n100.json),
+over the graphs the unedited model answers correctly by top answer (371 over
+the four trained models, test graphs 0-99). "Still correct" is also the top
+answer (the definition of src/phoenix/switched.py).
 Left: the share still answered correctly with a matched number of other edges
 hidden (the control), with the path's edges hidden, and with the path's edges
 plus every incoming edge of both candidates hidden; "hidden" means no later
-position can attend to them, in either layer. Pooled over seeds with a 95
-percent bootstrap interval, each seed as a small grey dot. Right: the part
+position can attend to them, in either layer. Pooled over the trained models with a
+95 percent bootstrap interval, each trained model as a small grey dot. Right: the part
 above chance (0.5) of the middle column, split into three shares.
 
     .venv/bin/python post/figs/leftover.py
@@ -29,7 +32,7 @@ SHARES = (("E", "the incoming edges of\nthe two candidates"),
 
 def main():
     S.setup()
-    e10 = S.load("results/gaps_reanalysis.json")["experiment10"]
+    e10 = S.load("results/leftover_top_answer.json")
     P = e10["pooled"]["all"]
     per_seed = [e10["seeds"][run]["all"] for run in S.SEEDS]
     pts = round(100 * (P["s_iso"]["point"] - 0.5))  # how far "the path's edges hidden" sits above chance, pooled
@@ -37,10 +40,10 @@ def main():
     fig, (a, b) = S.plt.subplots(1, 2, figsize=(S.WIDTH, 4.3), layout="constrained", gridspec_kw={"width_ratios": [1.3, 1]})
     for i, (k, _, c) in enumerate(CELLS):
         a.scatter([i - 0.22 + 0.05 * j for j in range(4)], [100 * s[k]["point"] for s in per_seed], s=22, color=S.GREY_LIGHT,
-                  edgecolors="none", zorder=2, label="each seed" if i == 0 else None)
+                  edgecolors="none", zorder=2, label="each trained model" if i == 0 else None)
         p = P[k]
         a.errorbar(i + 0.1, 100 * p["point"], yerr=[[100 * (p["point"] - p["lo"])], [100 * (p["hi"] - p["point"])]], fmt="o", ms=7.5,
-                   color=c, ecolor=c, elinewidth=1.6, zorder=3, label="four seeds pooled" if i == 1 else None)
+                   color=c, ecolor=c, elinewidth=1.6, zorder=3, label="all four pooled" if i == 1 else None)
         a.text(i + 0.2, 100 * p["point"], f"{100 * p['point']:.0f}%", fontsize=10.5, color=S.INK_2, ha="left", va="center")
     S.ref_line(a, y=50)
     a.text(-0.45, 50.8, "chance", fontsize=10, color=S.INK_2, va="bottom", ha="left")
