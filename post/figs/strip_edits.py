@@ -45,6 +45,7 @@ SC = 0.86                     # the strip is drawn at this scale
 LEFT = 16
 SHARE_X = LEFT + T.row_width() * SC + 30
 REPLACED = S.BLUE
+REMOVAL = ("first", "middle")  # the attention removal edits these thoughts, never the last
 HATCH = S.GREY
 
 
@@ -158,8 +159,8 @@ def strip_same():
     spec = (("every thought", [("necessity_n100.json", "same_answer_donor/all", test_pair)], {k: REPLACED for k in T.THOUGHTS}, ()),
             ("last thought only", [("recovery_n100.json", "thoughtK/same_answer/alone", test_pair)], {"last": REPLACED}, ()),
             ("last thought only, after the attention removal", [("recovery_n100.json", "thoughtK/same_answer/plus_removal", test_pair)],
-             {"last": REPLACED}, ("first", "middle")),
-            ("reference: the attention removal alone", [("recovery_n100.json", "qk_removal", test_pair)], {}, T.THOUGHTS))
+             {"last": REPLACED}, REMOVAL),
+            ("reference: the attention removal alone", [("recovery_n100.json", "qk_removal", test_pair)], {}, REMOVAL))
     rows, swap_n, ref_n = [], set(), set()
     for label, src, fill, hatch in spec:
         per = shares(runs, src, "correct")
@@ -186,9 +187,9 @@ def strip_cuts():
                 + T.cross(tx + tw + 13, ty + th / 2, half=8))
 
     spec = (("the attention removal alone", [rec("qk_removal")], {}, None, 0),
-            ("plus every attention route from later positions to the path's edges cut",
+            ("plus every remaining attention route to the path's edges cut",
              [("masking_n100.json", "all_routes/path/plus_removal", test_pair)], {}, routes, 64),
-            ("plus the first-layer MLP at the answer position replaced by its average",
+            ("plus, instead, the first-layer MLP at the answer position replaced by its average",
              [rec("mlp/answer/L1/mean/plus_removal")], {"mlp_cut": True}, None, 0),
             ("plus, instead, any other MLP replaced by its average",
              [rec("mlp/answer/L2/mean/plus_removal"), rec("mlp/latent/both/mean/plus_removal")],
@@ -198,7 +199,7 @@ def strip_cuts():
         per = shares(runs, src, "correct")
         report("cuts", label, per)
         counts |= {p["n"] for p in per}
-        rows.append((label, {"hatch": T.THOUGHTS, **kw}, overlay, below, span([p["share"] for p in per])))
+        rows.append((label, {"hatch": REMOVAL, **kw}, overlay, below, span([p["share"] for p in per])))
     figure("strip_cuts", ("share still", "answered correctly"), rows,
            ("All four trained models, test graphs 0–99, over the graphs the unedited model answers correctly "
             f"({span_n(counts)} per model).",

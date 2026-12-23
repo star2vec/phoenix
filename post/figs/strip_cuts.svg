@@ -28,10 +28,8 @@
 <text x="336.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thoughts</text>
 <line x1="398.0" y1="56.0" x2="406.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="414.0,56.0 405.0,60.5 405.0,51.5" fill="#52514e"/>
-<rect x="418" y="18.0" width="96" height="76" rx="9" fill="url(#removed)" stroke="#0b0b0b" stroke-width="1.6"/>
-<rect x="444.8" y="36.5" width="42.4" height="20" rx="3" fill="#ffffff"/>
+<rect x="418" y="18.0" width="96" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
 <text x="466.0" y="51.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">last</text>
-<rect x="431.9" y="57.5" width="68.2" height="20" rx="3" fill="#ffffff"/>
 <text x="466.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thought</text>
 <line x1="519.0" y1="56.0" x2="532.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="540.0,56.0 531.0,60.5 531.0,51.5" fill="#52514e"/>
@@ -42,7 +40,7 @@
 <text x="612.0" y="91.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#52514e">first-layer MLP</text>
 </g>
 <text x="630.8" y="138.16" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#0b0b0b">61–77%</text>
-<text x="16" y="210.32" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b0b0b">plus every attention route from later positions to the path's edges cut</text>
+<text x="16" y="210.32" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b0b0b">plus every remaining attention route to the path's edges cut</text>
 <g transform="translate(16,224.3) scale(0.86)">
 <rect x="0" y="18.0" width="128" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
 <text x="64.0" y="51.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">graph and</text>
@@ -62,10 +60,8 @@
 <text x="336.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thoughts</text>
 <line x1="398.0" y1="56.0" x2="406.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="414.0,56.0 405.0,60.5 405.0,51.5" fill="#52514e"/>
-<rect x="418" y="18.0" width="96" height="76" rx="9" fill="url(#removed)" stroke="#0b0b0b" stroke-width="1.6"/>
-<rect x="444.8" y="36.5" width="42.4" height="20" rx="3" fill="#ffffff"/>
+<rect x="418" y="18.0" width="96" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
 <text x="466.0" y="51.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">last</text>
-<rect x="431.9" y="57.5" width="68.2" height="20" rx="3" fill="#ffffff"/>
 <text x="466.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thought</text>
 <line x1="519.0" y1="56.0" x2="532.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="540.0,56.0 531.0,60.5 531.0,51.5" fill="#52514e"/>
@@ -100,7 +96,7 @@
 <line x1="319.5" y1="155.1" x2="333.5" y2="141.1" stroke="#0b0b0b" stroke-width="2.6" stroke-linecap="round"/>
 </g>
 <text x="630.8" y="282.48" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#0b0b0b">62–78%</text>
-<text x="16" y="409.68" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b0b0b">plus the first-layer MLP at the answer position replaced by its average</text>
+<text x="16" y="409.68" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b0b0b">plus, instead, the first-layer MLP at the answer position replaced by its average</text>
 <g transform="translate(16,423.7) scale(0.86)">
 <rect x="0" y="18.0" width="128" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
 <text x="64.0" y="51.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">graph and</text>
@@ -120,10 +116,8 @@
 <text x="336.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thoughts</text>
 <line x1="398.0" y1="56.0" x2="406.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="414.0,56.0 405.0,60.5 405.0,51.5" fill="#52514e"/>
-<rect x="418" y="18.0" width="96" height="76" rx="9" fill="url(#removed)" stroke="#0b0b0b" stroke-width="1.6"/>
-<rect x="444.8" y="36.5" width="42.4" height="20" rx="3" fill="#ffffff"/>
+<rect x="418" y="18.0" width="96" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
 <text x="466.0" y="51.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">last</text>
-<rect x="431.9" y="57.5" width="68.2" height="20" rx="3" fill="#ffffff"/>
 <text x="466.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thought</text>
 <line x1="519.0" y1="56.0" x2="532.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="540.0,56.0 531.0,60.5 531.0,51.5" fill="#52514e"/>
@@ -158,10 +152,8 @@
 <text x="336.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thoughts</text>
 <line x1="398.0" y1="56.0" x2="406.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="414.0,56.0 405.0,60.5 405.0,51.5" fill="#52514e"/>
-<rect x="418" y="18.0" width="96" height="76" rx="9" fill="url(#removed)" stroke="#0b0b0b" stroke-width="1.6"/>
-<rect x="444.8" y="36.5" width="42.4" height="20" rx="3" fill="#ffffff"/>
+<rect x="418" y="18.0" width="96" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
 <text x="466.0" y="51.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">last</text>
-<rect x="431.9" y="57.5" width="68.2" height="20" rx="3" fill="#ffffff"/>
 <text x="466.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thought</text>
 <line x1="519.0" y1="56.0" x2="532.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="540.0,56.0 531.0,60.5 531.0,51.5" fill="#52514e"/>

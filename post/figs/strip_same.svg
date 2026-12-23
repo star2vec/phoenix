@@ -118,10 +118,8 @@
 <text x="336.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thoughts</text>
 <line x1="398.0" y1="56.0" x2="406.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="414.0,56.0 405.0,60.5 405.0,51.5" fill="#52514e"/>
-<rect x="418" y="18.0" width="96" height="76" rx="9" fill="url(#removed)" stroke="#0b0b0b" stroke-width="1.6"/>
-<rect x="444.8" y="36.5" width="42.4" height="20" rx="3" fill="#ffffff"/>
+<rect x="418" y="18.0" width="96" height="76" rx="9" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.6"/>
 <text x="466.0" y="51.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">last</text>
-<rect x="431.9" y="57.5" width="68.2" height="20" rx="3" fill="#ffffff"/>
 <text x="466.0" y="72.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#0b0b0b">thought</text>
 <line x1="519.0" y1="56.0" x2="532.8" y2="56.0" stroke="#52514e" stroke-width="2.0" stroke-linecap="round"/>
 <polygon points="540.0,56.0 531.0,60.5 531.0,51.5" fill="#52514e"/>

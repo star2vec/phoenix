@@ -21,6 +21,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import style as S  # noqa: E402
 
 
+WORDS = {"3": "three", "4": "four"}
+
+
 def main():
     S.setup()
     data = [S.load(f"results/{run}/winner_probe_test.json") for run in S.SEEDS]
@@ -41,7 +44,7 @@ def main():
         ax.set_xlabel("thought number")
         n = {d["by_K"][K]["n_eval"] for d in data}
         assert len(n) == 1
-        S.panel_label(ax, f"{K}-step graphs ({n.pop()} unseen)")
+        S.panel_label(ax, f"graphs with {WORDS[K]} thoughts")
     axes[0].set_ylabel("share of graphs where the thought is\ncloser to the correct candidate")
     axes[0].text(0.04, 0.93, "each line is one trained model", transform=axes[0].transAxes, fontsize=10, color=S.INK_2)
     S.save(fig, "winner.png")
